@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-@@HASH@@'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Place your own public QR image on a printable 5 by 7 inch sign, locally. Choose a colour, customise the text and save a PNG or a PDF with crop marks.">
+<meta name="color-scheme" content="light">
+<title>Counter Card · Printable QR signs</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path fill="#225240" d="M23 14C16 17 6 12 5 2q13-2 18 12M24 14Q28 0 42 4q-3 11-18 10"/><path fill="#dd642d" d="M24 16C49 10 50 45 24 46-2 45 0 10 24 16"/><path d="M14 23q-4 3-3 8" fill="none" stroke="#ffefd8" stroke-width="3" stroke-linecap="round"/></svg>Counter Card</div>
+<div class="info"><span>Offline · No uploads</span><button id="help" type="button" class="link">Print guide</button></div></header>
+<main>
+<section class="controls" aria-labelledby="intro">
+<h1 id="intro">Make a counter sign</h1>
+<p class="lead">Add your own QR image. Print a 5 × 7 inch card for a stall, café or studio.</p>
+<fieldset><legend>Layout</legend>
+<div class="segments layout">
+<label><input type="radio" name="layout" value="one" checked><span>One code<small>Free · portrait</small></span></label>
+<label><input type="radio" name="layout" value="two"><span>Two codes<small>Paid · landscape</small></span></label>
+</div></fieldset>
+<div class="price" id="licenceNote" hidden>Preview for free. Use the two-code layout for your own signs with a one-time licence per business or creator. <button type="button" id="termsTop" class="link">4,800 sats or 0.0016 ETH</button> plus fees.</div>
+<fieldset><legend>Ink</legend>
+<div class="segments colors">
+<label><input type="radio" name="palette" value="citrus" checked><span><i></i>Citrus</span></label>
+<label><input type="radio" name="palette" value="berry"><span><i></i>Berry</span></label>
+<label><input type="radio" name="palette" value="ink"><span><i></i>Black</span></label>
+</div></fieldset>
+<div class="grid">
+<label>Display name<input id="name" type="text" value="Clementine" maxlength="28" autocomplete="off"></label>
+<label>Headline<input id="title" type="text" value="Scan the menu" maxlength="34" autocomplete="off"></label>
+</div>
+<div class="upload">
+<h2>Public QR images</h2>
+<p class="hint">Choose a reusable, high-contrast square PNG. No private codes, login links or one-off invoices. <button class="link" id="tips" type="button">Safety tips</button></p>
+<div class="slot" id="slot1">
+<label><span id="caption1">QR image</span><input id="file1" type="file" accept="image/png,.png" aria-describedby="fileMessage1"></label>
+<p id="fileMessage1" class="fileMessage" role="status"></p>
+<label><span id="label1">Destination or recipient</span><input id="first" placeholder="e.g. Menu at your site" type="text" value="Menu · example.org" maxlength="36" autocomplete="off"></label>
+</div>
+<div class="slot" id="slot2" hidden>
+<label>Right QR image<input id="file2" type="file" accept="image/png,.png" aria-describedby="fileMessage2"></label>
+<p id="fileMessage2" class="fileMessage" role="status"></p>
+<label>Right destination or recipient<input id="second" placeholder="e.g. Studio at your site" type="text" value="Studio · example.org" maxlength="36" autocomplete="off"></label>
+</div>
+</div>
+<label>Footer <span class="optional">optional</span><input id="footer" type="text" value="Thanks for stopping by" maxlength="47" autocomplete="off"></label>
+<p class="small">Only the finished sign is saved. Closing this file clears your work.</p>
+<div class="footlinks"><button class="link" type="button" id="reset">Reset to sample</button><a href="#proof">View preview ↑</a></div>
+</section>
+<section class="proof" id="proof" aria-labelledby="proof-title">
+<div class="sheet">
+<div class="meta"><h2 id="proof-title">Print preview</h2><span id="size">5 × 7 in</span></div>
+<div class="artboard"><canvas id="card" width="1500" height="2100" role="img" aria-label="Sign preview"></canvas></div>
+<div class="output">
+<p id="status" role="status">Loading sample…</p>
+<div id="approvals" hidden>
+<label class="check"><input type="checkbox" id="approved">I scanned each code and checked its destination against the label.</label>
+<label class="check" id="paidLine" hidden><input type="checkbox" id="paid">I have a two-code licence for this creator or business.</label>
+<button class="link" type="button" id="termsBottom" hidden>Get a licence or review terms</button>
+</div>
+<div class="buttons">
+<label class="format">Paper<select id="paper"><option>A4</option><option>Letter</option></select></label>
+<button class="save" type="button" disabled id="pdf">Save PDF</button>
+<button class="save alt" type="button" disabled id="png">Save PNG</button>
+</div>
+<p id="result" role="status"></p>
+</div></div>
+</section>
+</main>
+<footer><span>Counter Card 1.0 · sabre-coder</span><button type="button" class="link" id="termsFooter">Licence and payment</button></footer>
+<dialog id="instructions" aria-labelledby="how">
+<button type="button" class="close">Close</button><h2 id="how">Print guide</h2>
+<ol>
+<li>Export a static, reusable QR image from the service you trust. Choose a square PNG from 128 to 4,096 pixels per side, up to 4 MiB. A black code with a white border works best.</li>
+<li>Only use codes meant to be public. Keep recovery phrases, setup codes, private keys and temporary invoices out. A public wallet address can expose transaction history. Follow your provider’s privacy guidance.</li>
+<li>Type a recognisable recipient, handle or domain below each code. Check it yourself. This editor puts the image on paper. It cannot verify what the code does or where it goes.</li>
+<li>Scan the preview with a second device or check the image in a trusted scanner. Confirm the exact destination or recipient and any amount before continuing. Cancel any action after checking.</li>
+<li>For a 5 × 7 inch card, choose A4 or US Letter and print the PDF at actual size (100%). Cut at the corner marks. The PNG contains the sign alone at 300 pixels per inch.</li>
+<li>Scan the printed card before display. Check for stickers and tampering regularly, and replace the card whenever a destination changes.</li>
+</ol>
+<p>The editor keeps your files in this tab. No account, network or tracking is required. Files you save or print can retain public codes. The paper size setting only affects PDF.</p>
+</dialog>
+<dialog id="terms" aria-labelledby="license">
+<button type="button" class="close">Close</button><h2 id="license">Two-code licence</h2>
+<p>One-code signs and unchanged examples are free. To use the two-code design with your own content, pay once per creator or business for version 1.0. This covers unlimited finished signs for your own use. Resale of the editor or templates is excluded. Applicable consumer rights remain unchanged.</p>
+<p class="price">These are payment requests for the editor. They never appear on your sign. No code is sent to us and no payment is made here. There is no activation server or automatic verification.</p>
+<p>Choose <strong>one</strong> network. Check the full address, amount and fee independently before sending. Network fees are extra and transfers may be irreversible. Compare with the published release before paying.</p>
+<div class="pay"><img src="data:image/png;base64,@@BITCOIN@@" width="144" height="144" alt="Bitcoin licence request with the amount and address shown beside it"><div><h3>Bitcoin mainnet</h3><p>4,800 sats · 0.000048 BTC</p><code>bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx</code></div></div>
+<div class="pay"><img src="data:image/png;base64,@@ETHEREUM@@" width="144" height="144" alt="Native ETH licence request with the amount and address shown beside it"><div><h3>Ethereum mainnet</h3><p>0.0016 native ETH · chain 1</p><code>0xb67072a78A7a59B9cD2d50605595d1Da4332b65F</code></div></div>
+<p>Keep the confirmed transaction as your record. Then select the licence box. If you have already paid, use that box without paying again.</p>
+<button type="button" class="close back">Back to editor</button>
+</dialog>
+<img hidden id="sample1" src="data:image/png;base64,@@MENU@@" alt="">
+<img hidden id="sample2" src="data:image/png;base64,@@STUDIO@@" alt="">
+<noscript>Open this file in a browser with JavaScript enabled to create a sign.</noscript>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

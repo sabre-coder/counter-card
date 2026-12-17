@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-Hr8YAS0+lPCzrulcU9PQgW/xm5Vtt+S9JXn+1O/aEPg='">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Place your own public QR image on a printable 5 by 7 inch sign, locally. Choose a colour, customise the text and save a PNG or a PDF with crop marks.">
+<meta name="color-scheme" content="light">
+<title>Counter Card · Printable QR signs</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#18372c;--accent:#a23c1e;--light:#f8f7f1;--rule:#cccfc3;--focus:#1754c4;--hint:#485b51;--selected:#e7f0e6;font:16px/1.48 "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--light)}
+body{margin:0 auto;max-width:1350px;padding:0 clamp(16px,4.5vw,70px)}
+[hidden]{display:none!important}
+h1,h2,h3,p,fieldset{margin:0} h1,h2,.brand{font-family:Georgia,"Times New Roman",serif;font-weight:bold;letter-spacing:-.036em}
+header,footer,.info,.brand,.meta,.footlinks{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:79px;border-bottom:1px solid var(--rule);gap:8px}
+footer{font-size:.875rem;border-top:1px solid var(--rule);margin-top:42px;padding:20px 0 32px;flex-wrap:wrap}
+.brand{font-size:1.65rem;gap:10px;line-height:1} .info,.meta{font-size:.875rem;color:var(--hint)}.info{gap:24px}
+button,select,input{font:inherit;color:inherit;min-width:0}button,select,input[type=radio],input[type=file],input[type=checkbox]{cursor:pointer}
+button:disabled{cursor:default;color:#4d5e53;background:#d7dcd4;border-color:#d7dcd4}
+button{font-weight:650;border:1px solid var(--ink);background:var(--ink);color:white;border-radius:8px;padding:.65em 1em}
+button:not(:disabled):not(.link):hover{background:#2d5542;color:white}
+:focus-visible,.segments input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.link,a{display:inline;background:none;color:var(--accent);font-weight:600;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;border-radius:0}
+.link:hover,a:hover{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.1fr);align-items:start;gap:clamp(25px,5.5vw,80px);padding-top:32px}
+section,div,label,fieldset{min-width:0}
+.controls{padding-top:4px}
+h1{font-size:clamp(2rem,3.2vw,2.85rem);line-height:1.1}
+.lead{margin:10px 0 22px;color:var(--hint);max-width:43ch}
+h2{font-size:1.45rem;line-height:1.17}
+h3{font-size:1rem}
+fieldset{padding:0;border:none;margin-bottom:19px}
+legend,label{font-size:.91rem;display:block;font-weight:600;padding:0}
+legend{margin-bottom:6px}
+.segments{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.segments label{position:relative;display:flex}
+.segments input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%}
+.segments span{display:block;padding:9px 14px;cursor:pointer;font-size:1rem;font-weight:650;line-height:1.3;border:1px solid #a4a99e;border-radius:10px;background:white;width:100%}
+.segments small{display:block;font-size:.83rem;color:var(--hint);font-weight:400;margin-top:3px}
+.segments input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--selected)}
+.segments label:hover span{border-color:var(--ink)}
+.colors{grid-template-columns:repeat(3,minmax(0,1fr))}
+.colors span{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 4px;font-size:.925rem}
+.colors i{display:inline-block;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#e26c32 48%,#225240 49%)}
+.colors label:nth-child(2) i{background:linear-gradient(135deg,#d24b62 48%,#611b38 49%)}
+.colors label:last-child i{background:#191919}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
+input[type=text],input[type=file],select{display:block;border:1px solid #939d91;border-radius:7px;background:white;width:100%;margin:5px 0 0;padding:10px 12px;font-size:1rem;font-weight:400;line-height:1.35;min-height:44px}
+input[type=file]{padding:5px 8px 5px 5px;font-size:.875rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+input::file-selector-button{padding:8px 12px;margin-right:10px;font-weight:600;border:0;border-radius:4px;color:var(--ink);background:#e4ebe0;cursor:pointer}
+.upload{margin:22px 0 15px;padding-top:19px;border-top:1px solid var(--rule)}
+.hint,.small,.fileMessage,.price,#status,#result,.check,#termsBottom,.footlinks{font-size:.89rem}
+.hint,.small,.fileMessage,.optional{font-weight:400;color:var(--hint)}
+.hint{margin:7px 0 12px}
+.optional{font-size:.83rem;margin-left:3px}
+.fileMessage:not(:empty){margin-top:5px}
+.slot label:last-child,.small{margin-top:11px}
+.slot+.slot{margin-top:16px}
+.price{background:#f9ead7;border-radius:8px;margin:-4px 0 18px;padding:12px 16px}
+.footlinks{margin-top:14px}.footlinks a{display:none}
+.proof{position:sticky;top:16px;scroll-margin:10px}
+.sheet{background:white;border:1px solid #dce1d7;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px #36493909}
+.meta{padding:15px 22px;flex-wrap:wrap;gap:6px}
+.meta h2{color:var(--ink);font-size:1.25rem}
+.artboard{display:flex;align-items:center;justify-content:center;background-color:#e2e7dc;background-image:radial-gradient(#bcc6b7 1px,transparent 1px);background-size:14px 14px;padding:clamp(14px,2vw,31px)}
+canvas{display:block;box-shadow:0 9px 22px #142d2426,0 1px 3px #142d2419;width:min(100%,410px,40vh);height:auto;aspect-ratio:5/7}
+canvas.wide{width:100%;max-width:680px;aspect-ratio:7/5}
+.output{padding:17px 22px 20px}
+#status{margin-bottom:12px}
+.check{font-weight:400;line-height:1.4;display:flex;align-items:start;gap:9px;margin:10px 0}
+input[type=checkbox]{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:var(--ink)}
+#approvals{margin-bottom:13px}
+.buttons{display:grid;align-items:end;gap:10px;grid-template-columns:1fr 1.25fr 1.25fr}
+.format{font-size:.83rem}
+select{padding:9px 5px 9px 9px}
+.save{font-size:.925rem;padding:10px 5px;min-height:44px}
+.alt:not(:disabled){background:white;color:var(--ink)}
+#result:not(:empty){margin-top:8px}
+.error{color:#a62813;font-weight:600}
+input[aria-invalid=true]{border-color:#a62813;box-shadow:0 0 0 1px #a62813}
+dialog{width:min(620px,95vw);max-height:88vh;color:var(--ink);background:white;border:0;border-radius:15px;padding:clamp(18px,4vw,34px);overflow:auto}
+dialog::backdrop{background:#0b251dc2}
+dialog h2{font-size:1.75rem;line-height:1.22;padding:5px 0 12px}
+dialog p,li{margin:0 0 .83em;font-size:.95rem}
+ol{padding-left:22px}
+.close{float:right;margin:0 0 9px 10px;font-size:.875rem}
+.close.back{float:none;margin:0}
+.pay{display:grid;grid-template-columns:144px 1fr;align-items:center;margin-bottom:12px;padding:10px 0;gap:16px;border-block-start:1px solid var(--rule)}
+.pay p{margin:0 0 6px}
+.pay img{display:block;width:144px;height:auto;image-rendering:pixelated}
+code{overflow-wrap:anywhere;font-size:.91rem;line-height:1.55;user-select:all}
+@media(max-width:940px){
+ body{padding:0 22px}
+ main{gap:22px}
+ .grid{grid-template-columns:1fr}
+ .buttons{gap:7px}
+ .output,.meta{padding:14px 16px}
+}
+@media(max-width:760px){
+ body{max-width:595px;padding:0 16px}
+ header{min-height:66px}
+ .info span{display:none}
+ .brand{font-size:1.36rem;gap:7px}.brand svg{width:30px}
+ main{padding-top:18px;display:flex;flex-direction:column;gap:23px}
+ .controls,.proof{width:100%}
+ .proof{position:static;order:-1}
+ .footlinks a{display:inline}
+ canvas{width:min(75%,265px)}
+ .meta,.output{padding:13px}
+ .colors{gap:6px}
+ .colors span{gap:5px;font-size:.88rem}
+ .segments span{padding-inline:6px}
+ .layout span{text-align:center}
+ .save{font-size:.88rem}
+ .pay{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:370px){
+ .format{display:flex;align-items:center;gap:9px;grid-column:span 2}
+ .format select{margin:0}
+ .buttons{grid-template-columns:1fr 1fr}
+ .colors i{display:none}
+ .layout small{font-size:.75rem}
+ .brand{font-size:1.18rem}
+}
+@media print{body>*{display:none!important}body:before{content:"Use Save PDF to export the card with crop marks. Print the saved PDF at actual size."}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path fill="#225240" d="M23 14C16 17 6 12 5 2q13-2 18 12M24 14Q28 0 42 4q-3 11-18 10"/><path fill="#dd642d" d="M24 16C49 10 50 45 24 46-2 45 0 10 24 16"/><path d="M14 23q-4 3-3 8" fill="none" stroke="#ffefd8" stroke-width="3" stroke-linecap="round"/></svg>Counter Card</div>
+<div class="info"><span>Offline · No uploads</span><button id="help" type="button" class="link">Print guide</button></div></header>
+<main>
+<section class="controls" aria-labelledby="intro">
+<h1 id="intro">Make a counter sign</h1>
+<p class="lead">Add your own QR image. Print a 5 × 7 inch card for a stall, café or studio.</p>
+<fieldset><legend>Layout</legend>
+<div class="segments layout">
+<label><input type="radio" name="layout" value="one" checked><span>One code<small>Free · portrait</small></span></label>
+<label><input type="radio" name="layout" value="two"><span>Two codes<small>Paid · landscape</small></span></label>
+</div></fieldset>
+<div class="price" id="licenceNote" hidden>Preview for free. Use the two-code layout for your own signs with a one-time licence per business or creator. <button type="button" id="termsTop" class="link">4,800 sats or 0.0016 ETH</button> plus fees.</div>
+<fieldset><legend>Ink</legend>
+<div class="segments colors">
+<label><input type="radio" name="palette" value="citrus" checked><span><i></i>Citrus</span></label>
+<label><input type="radio" name="palette" value="berry"><span><i></i>Berry</span></label>
+<label><input type="radio" name="palette" value="ink"><span><i></i>Black</span></label>
+</div></fieldset>
+<div class="grid">
+<label>Display name<input id="name" type="text" value="Clementine" maxlength="28" autocomplete="off"></label>
+<label>Headline<input id="title" type="text" value="Scan the menu" maxlength="34" autocomplete="off"></label>
+</div>
+<div class="upload">
+<h2>Public QR images</h2>
+<p class="hint">Choose a reusable, high-contrast square PNG. No private codes, login links or one-off invoices. <button class="link" id="tips" type="button">Safety tips</button></p>
+<div class="slot" id="slot1">
+<label><span id="caption1">QR image</span><input id="file1" type="file" accept="image/png,.png" aria-describedby="fileMessage1"></label>
+<p id="fileMessage1" class="fileMessage" role="status"></p>
+<label><span id="label1">Destination or recipient</span><input id="first" placeholder="e.g. Menu at your site" type="text" value="Menu · example.org" maxlength="36" autocomplete="off"></label>
+</div>
+<div class="slot" id="slot2" hidden>
+<label>Right QR image<input id="file2" type="file" accept="image/png,.png" aria-describedby="fileMessage2"></label>
+<p id="fileMessage2" class="fileMessage" role="status"></p>
+<label>Right destination or recipient<input id="second" placeholder="e.g. Studio at your site" type="text" value="Studio · example.org" maxlength="36" autocomplete="off"></label>
+</div>
+</div>
+<label>Footer <span class="optional">optional</span><input id="footer" type="text" value="Thanks for stopping by" maxlength="47" autocomplete="off"></label>
+<p class="small">Only the finished sign is saved. Closing this file clears your work.</p>
+<div class="footlinks"><button class="link" type="button" id="reset">Reset to sample</button><a href="#proof">View preview ↑</a></div>
+</section>
+<section class="proof" id="proof" aria-labelledby="proof-title">
+<div class="sheet">
+<div class="meta"><h2 id="proof-title">Print preview</h2><span id="size">5 × 7 in</span></div>
+<div class="artboard"><canvas id="card" width="1500" height="2100" role="img" aria-label="Sign preview"></canvas></div>
+<div class="output">
+<p id="status" role="status">Loading sample…</p>
+<div id="approvals" hidden>
+<label class="check"><input type="checkbox" id="approved">I scanned each code and checked its destination against the label.</label>
+<label class="check" id="paidLine" hidden><input type="checkbox" id="paid">I have a two-code licence for this creator or business.</label>
+<button class="link" type="button" id="termsBottom" hidden>Get a licence or review terms</button>
+</div>
+<div class="buttons">
+<label class="format">Paper<select id="paper"><option>A4</option><option>Letter</option></select></label>
+<button class="save" type="button" disabled id="pdf">Save PDF</button>
+<button class="save alt" type="button" disabled id="png">Save PNG</button>
+</div>
+<p id="result" role="status"></p>
+</div></div>
+</section>
+</main>
+<footer><span>Counter Card 1.0 · sabre-coder</span><button type="button" class="link" id="termsFooter">Licence and payment</button></footer>
+<dialog id="instructions" aria-labelledby="how">
+<button type="button" class="close">Close</button><h2 id="how">Print guide</h2>
+<ol>
+<li>Export a static, reusable QR image from the service you trust. Choose a square PNG from 128 to 4,096 pixels per side, up to 4 MiB. A black code with a white border works best.</li>
+<li>Only use codes meant to be public. Keep recovery phrases, setup codes, private keys and temporary invoices out. A public wallet address can expose transaction history. Follow your provider’s privacy guidance.</li>
+<li>Type a recognisable recipient, handle or domain below each code. Check it yourself. This editor puts the image on paper. It cannot verify what the code does or where it goes.</li>
+<li>Scan the preview with a second device or check the image in a trusted scanner. Confirm the exact destination or recipient and any amount before continuing. Cancel any action after checking.</li>
+<li>For a 5 × 7 inch card, choose A4 or US Letter and print the PDF at actual size (100%). Cut at the corner marks. The PNG contains the sign alone at 300 pixels per inch.</li>
+<li>Scan the printed card before display. Check for stickers and tampering regularly, and replace the card whenever a destination changes.</li>
+</ol>
+<p>The editor keeps your files in this tab. No account, network or tracking is required. Files you save or print can retain public codes. The paper size setting only affects PDF.</p>
+</dialog>
+<dialog id="terms" aria-labelledby="license">
+<button type="button" class="close">Close</button><h2 id="license">Two-code licence</h2>
+<p>One-code signs and unchanged examples are free. To use the two-code design with your own content, pay once per creator or business for version 1.0. This covers unlimited finished signs for your own use. Resale of the editor or templates is excluded. Applicable consumer rights remain unchanged.</p>
+<p class="price">These are payment requests for the editor. They never appear on your sign. No code is sent to us and no payment is made here. There is no activation server or automatic verification.</p>
+<p>Choose <strong>one</strong> network. Check the full address, amount and fee independently before sending. Network fees are extra and transfers may be irreversible. Compare with the published release before paying.</p>
+<div class="pay"><img src="data:image/png;base64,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" width="144" height="144" alt="Bitcoin licence request with the amount and address shown beside it"><div><h3>Bitcoin mainnet</h3><p>4,800 sats · 0.000048 BTC</p><code>bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx</code></div></div>
+<div class="pay"><img src="data:image/png;base64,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" width="144" height="144" alt="Native ETH licence request with the amount and address shown beside it"><div><h3>Ethereum mainnet</h3><p>0.0016 native ETH · chain 1</p><code>0xb67072a78A7a59B9cD2d50605595d1Da4332b65F</code></div></div>
+<p>Keep the confirmed transaction as your record. Then select the licence box. If you have already paid, use that box without paying again.</p>
+<button type="button" class="close back">Back to editor</button>
+</dialog>
+<img hidden id="sample1" src="data:image/png;base64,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" alt="">
+<img hidden id="sample2" src="data:image/png;base64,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" alt="">
+<noscript>Open this file in a browser with JavaScript enabled to create a sign.</noscript>
+<script>// Counter Card · validation and document helpers · MIT
+'use strict';
+const CardModel = (() => {
+  const maxBytes = 4 * 1024 * 1024;
+  const pxInch = 300;
+  const defaultText = Object.freeze({
+    name: 'Clementine', title: 'Scan the menu', footer: 'Thanks for stopping by',
+    first: 'Menu · example.org', second: 'Studio · example.org'
+  });
+  function checkText(input, limit, optional = false) {
+    const value = input.trim().normalize('NFC');
+    if (!value && !optional) throw Error('Add a short label.');
+    if (/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u.test(value))
+      throw Error('Use a single line without direction controls.');
+    if (Array.from(value).length > limit) throw Error('Keep this to ' + limit + ' characters.');
+    return value;
+  }
+  function u32(n) {
+    const out = new Uint8Array(4);
+    new DataView(out.buffer).setUint32(0, n);
+    return out;
+  }
+  function checksum(bytes) {
+    let c = 0xffffffff;
+    for (const b of bytes) {
+      c ^= b;
+      for (let bit=0; bit<8; bit++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+    }
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function inspectPng(bytes) {
+    if (bytes.length > maxBytes) throw Error('Use a PNG up to 4 MiB.');
+    const malformed = () => { throw Error('Choose a complete, static PNG exported from your provider.'); };
+    if (bytes.length < 57 || ![137,80,78,71,13,10,26,10].every((b,i) => bytes[i] === b)) malformed();
+    const buf = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let width = 0, data = false, count = 0;
+    const safeChunks = [bytes.slice(0,8)];
+    for (let i=8; i<bytes.length; ) {
+      if (++count > 4096 || bytes.length - i < 12) malformed();
+      const len = buf.getUint32(i);
+      const end = i+len+12;
+      if (end>bytes.length) malformed();
+      const type = String.fromCharCode(...bytes.subarray(i+4,i+8));
+      if (checksum(bytes.subarray(i+4, end-4)) !== buf.getUint32(end-4)) malformed();
+      if (i === 8 && type !== 'IHDR') malformed();
+      if (!/^[a-zA-Z]{4}$/.test(type)) malformed();
+      if (type==='IHDR') {
+        if (i!==8 || len!==13) malformed();
+        width = buf.getUint32(i+8);
+        if (width!==buf.getUint32(i+12) || width<128 || width>4096)
+          throw Error('Choose a square PNG from 128 to 4,096 pixels per side.');
+      }
+      if (['acTL','fcTL','fdAT'].includes(type)) throw Error('Use one static image, without animation.');
+      if (type==='IDAT') data = data || len>0;
+      if (['IHDR','PLTE','tRNS','IDAT','IEND'].includes(type)) safeChunks.push(bytes.slice(i,end));
+      else if (type[0] === type[0].toUpperCase()) malformed();
+      if (type==='IEND') {
+        if (len!==0 || !data || end!==bytes.length) malformed();
+        // Remove metadata before the browser decodes the pixels.
+        return { width, image: new Blob(safeChunks,{type:'image/png'}) };
+      }
+      i = end;
+    }
+    malformed();
+  }
+  // Add the intended physical size to a canvas export and retain its lossless pixels.
+  function atPrintSize(bytes) {
+    const ppm = Math.round(pxInch / 0.0254);
+    const fields = new Uint8Array([112,72,89,115, ...u32(ppm), ...u32(ppm), 1]);
+    const parts = [bytes.subarray(0,33),u32(9),fields,u32(checksum(fields))];
+    const buf = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    for (let i=33; i<bytes.length;) {
+      const end = i+buf.getUint32(i)+12;
+      const type = String.fromCharCode(...bytes.subarray(i+4,i+8));
+      if (end>bytes.length) throw Error('Incomplete canvas image.');
+      if (type!=='pHYs') parts.push(bytes.subarray(i,end));
+      i=end;
+    }
+    return new Blob(parts,{type:'image/png'});
+  }
+  function sheet(format,two){
+    const paper = {A4:[595.276,841.890], Letter:[612,792]};
+    if (!Object.hasOwn(paper, format)) throw Error('Choose A4 or Letter.');
+    const [width, height] = paper[format];
+    const w = two ? 504 : 360, h = two ? 360 : 504;
+    return {width,height,w,h,x:(width-w)/2,y:(height-h)/2};
+  }
+  // A single lossless RGB image. No PDF links, forms, JavaScript or user strings.
+  async function pdf(canvas,format) {
+    const {width,height,w,h,x,y} = sheet(format,canvas.width>canvas.height);
+    const pixels = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    const rgb = new Uint8Array(pixels.length/4*3);
+    for (let i=0,j=0; i<pixels.length; i+=4) {
+      rgb[j++] = pixels[i]; rgb[j++] = pixels[i+1]; rgb[j++] = pixels[i+2];
+    }
+    let encoded = rgb, filter = '';
+    if (typeof CompressionStream==='function') {
+      const stream = new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'));
+      encoded = new Uint8Array(await new Response(stream).arrayBuffer());
+      filter = ' /Filter /FlateDecode';
+    }
+    const f = n => Number(n.toFixed(3));
+    let marks = '0.3 w 0.35 G\n';
+    for (let dx of [-1,1]) for (let dy of [-1,1]){
+      const a=dx<0?x:x+w, b=dy<0?y:y+h;
+      marks += [f(a+4*dx),f(b),'m',f(a+14*dx),f(b),'l S',
+                f(a),f(b+4*dy),'m',f(a),f(b+14*dy),'l S'].join(' ')+'\n';
+    }
+    const commands = 'q '+[w,0,0,h,f(x),f(y)].join(' ')+' cm /Art Do Q\n'+marks;
+    const parts = [], offsets = [0];
+    let size = 0;
+    const add = chunk => {
+      const bytes = typeof chunk==='string' ? new TextEncoder().encode(chunk) : chunk;
+      parts.push(bytes); size+=bytes.length;
+    };
+    function object(n,content){
+      offsets[n]=size;
+      add(n+' 0 obj\n');
+      for (const piece of content) add(piece);
+      add('\nendobj\n');
+    }
+    add('%PDF-1.4\n'); add(new Uint8Array([37,238,237,236,235,10]));
+    object(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+    object(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);
+    object(3,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+width+' '+height+'] /Resources << /XObject << /Art 4 0 R >> >> /Contents 5 0 R >>']);
+    object(4,['<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+
+      ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Interpolate false'+filter+' /Length '+encoded.length+
+      ' >>\nstream\n',encoded,'\nendstream']);
+    object(5,['<< /Length '+commands.length+' >>\nstream\n', commands, 'endstream']);
+    const start=size;
+    add('xref\n0 6\n0000000000 65535 f \n');
+    for (const off of offsets.slice(1)) add(String(off).padStart(10,'0')+' 00000 n \n');
+    add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+    return new Blob(parts,{type:'application/pdf'});
+  }
+  return {maxBytes, defaultText, checkText, checksum, inspectPng, atPrintSize, sheet, pdf};
+})();
+if (typeof module !== 'undefined') module.exports=CardModel;
+// Counter Card · printable artwork
+'use strict';
+const printCard = (() => {
+  const palettes = {
+    citrus:['#fff6de','#18382d','#c94d28','#f58c32','#426a4b'],
+    berry:['#fff3ee','#4b1d33','#93304d','#e56071','#436459'],
+    ink:['#ffffff','#131313','#161616','#ffffff','#242424']
+  };
+  const serif = 'Georgia, "Times New Roman", serif';
+  const sans = '"Helvetica Neue", Arial, sans-serif';
+  function card(canvas, data) {
+    const {two,palette,title,name,footer,codes,labels,demo} = data;
+    const [paper,ink,edge,orange,leaf] = palettes[palette];
+    const W = two ? 2100 : 1500, H = two ? 1500 : 2100, cx=W/2;
+    if (canvas.width!==W || canvas.height!==H) { canvas.width=W; canvas.height=H; }
+    const c=canvas.getContext('2d',{alpha:false});
+    const warnings=[];
+    c.fillStyle=paper; c.fillRect(0,0,W,H);
+    c.lineJoin='round'; c.lineCap='round';
+    function stroke(path,color,size) {
+      c.lineWidth=size; c.strokeStyle=color; c.stroke(path);
+    }
+    function draw(path,color){ c.fillStyle=color; c.fill(path); }
+    function frame(x,y,w,h,r,color,size) {
+      const p=new Path2D(); p.roundRect(x,y,w,h,r); stroke(p,color,size);
+    }
+    function text(row,txt,x,y,width,font,weight,size,smallest,color,spacing=0) {
+      c.save();
+      c.textAlign='center'; c.textBaseline='middle';
+      c.letterSpacing=spacing+'px';
+      const word = n => {c.font=weight+' '+n+'px '+font;};
+      word(size);
+      function measure(){
+        const m=c.measureText(txt);
+        return Math.max(m.width,Math.max(0,m.actualBoundingBoxLeft,m.actualBoundingBoxRight)*2);
+      }
+      while (measure()>width && size>smallest){ size--; word(size); }
+      if (measure()>width) warnings.push(row);
+      c.fillStyle=color;
+      c.fillText(txt,x,y,width);
+      c.restore();
+    }
+    function star(x,y,s) {
+      c.save(); c.translate(x,y); c.scale(s,s);
+      draw(new Path2D('M 0 -32 Q 3 -3 24 0 Q 3 3 0 32 Q -3 3 -24 0 Q -3 -3 0 -32Z'),edge);
+      c.restore();
+    }
+    function dot(x,y,r,col){ const p=new Path2D(); p.arc(x,y,r,0,2*Math.PI); draw(p,col); }
+    function fruit(x,y,scale,flip=1) {
+      c.save(); c.translate(x,y); c.scale(scale*flip,scale); c.rotate(-0.23);
+      const round=new Path2D('M 1 -42 C 78 -54 79 63 3 65 C -73 66 -80 -50 1 -42Z');
+      draw(round,orange); stroke(round,edge,4);
+      const stem=new Path2D('M -2 -36 Q 8 -70 32 -76');
+      stroke(stem,ink,5);
+      const l=new Path2D('M 9 -61 Q -30 -112 -77 -83 Q -50 -40 9 -61 Z');
+      draw(l,leaf);
+      stroke(new Path2D('M 5 -61 L -44 -77'),paper,3);
+      const l2=new Path2D('M 15 -65 Q 38 -107 73 -105 Q 66 -66 15 -65Z');
+      draw(l2,leaf);
+      for (const [a,b] of [[-32,-19],[-39,-4],[-22,-12],[26,30],[16,40],[33,21]]) dot(a,b,3,edge);
+      stroke(new Path2D('M -10 -37 Q 0 -32 11 -38'),edge,4);
+      c.restore();
+    }
+    function rule(y,len) {
+      const p=new Path2D();
+      p.moveTo(cx-len,y); p.lineTo(cx-47,y); p.moveTo(cx+47,y); p.lineTo(cx+len,y);
+      stroke(p,edge,3); star(cx,y,.78);
+    }
+    function scallop(x,y) {
+      const path=new Path2D();
+      path.moveTo(x-52,y-6);
+      for(let i=0;i<4;i++) path.bezierCurveTo(x-52+26*i,y+9,x-26+26*i,y+9,x-26+26*i,y-6);
+      stroke(path,edge,5);
+    }
+    frame(45,45,W-90,H-90,94,ink,6); frame(64,64,W-128,H-128,77,edge,3);
+    const top=two?172:228;
+    for (const dir of [-1,1]) {
+      const px=dir<0?(two?238:218):W-(two?238:218);
+      fruit(px,top+16,two?.92:1.07,-dir);
+      star(px-dir*90,top-63,.67);
+      star(px-dir*107,top+4,.38);
+    }
+    text('name',name,cx,top,two?1190:784,serif,'italic bold',two?88:102,46,edge);
+    text('title',title,cx,two?319:460,two?1630:1280,serif,'bold',two?137:156,68,ink);
+    if (!two) rule(602,421);
+    const bodyY=two?434:695, side=two?772:1050, size=two?540:740;
+    for(let i=0; i<(two?2:1);i++){
+      const x=two?(i===0?598:1502):cx, y=bodyY;
+      const p=new Path2D();
+      p.roundRect(x-side/2,y,side,side,38);
+      draw(p,'white'); stroke(p,ink,5);
+      const pad=(side-size)/2;
+      if(codes[i]){
+        c.imageSmoothingEnabled=false;
+        c.drawImage(codes[i],x-size/2,y+pad,size,size);
+      } else {
+        c.save();
+        c.setLineDash([15,15]);
+        frame(x-size/2,y+pad,size,size,32,leaf,4);
+        c.restore();
+        text('placeholder','Add a QR image',x,y+side/2,size-60,sans,'bold',52,34,leaf);
+      }
+      text(i?'second':'first',labels[i],x,y+side+(two?71:82),two?808:1250,sans,'bold',two?59:66,38,ink);
+    }
+    if (two) {
+      star(cx,772,.92); star(cx,838,.45);
+    } else {
+      for (const offset of [-606,606]) {
+        for (let row=0;row<4;row++) star(cx+offset,bodyY+170+239*row,row%2?.48:.72);
+      }
+    }
+    const fy=two?1375:1950;
+    if (footer || demo) {
+      text('footer',demo?'Sample only · example.org':footer,cx,fy,two?1440:975,serif,'italic',two?58:55,34,edge);
+      scallop(two?211:194,fy); scallop(W-(two?211:194),fy);
+    } else rule(fy,two?550:390);
+    canvas.setAttribute('aria-label',[demo?'Sample':'Print preview',name,title,...labels,
+      demo?'Sample only':footer,two?'Landscape, two codes':'Portrait, one code'].filter(Boolean).join('. '));
+    return warnings;
+  }
+  return card;
+})();
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const select=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+  const defaults=CardModel.defaultText;
+  const limits={name:28,title:34,first:36,second:36,footer:47};
+  const fields=Object.keys(limits), canvas=$('card');
+  const empty=()=>({image:null, stamp:null, pending:false, issue:'', failed:false});
+  let uploads=[empty(),empty()];
+  let ready=false, busy=false, sampleReady=false, current;
+  function release(index){
+    uploads[index].image?.close();
+    uploads[index]=empty();
+  }
+  function update(){
+    const two=select('layout')==='two';
+    const active=uploads.slice(0,two?2:1);
+    const sample=sampleReady && active.every(s=>!s.image&&!s.pending&&!s.failed) &&
+      fields.every(k=>k==='second'&&!two || $(k).value===(k==='title'&&two?'Menu & studio':defaults[k]));
+    const data={palette:select('palette'),two,demo:sample};
+    const errors=[];
+    for(const k of fields) {
+      $(k).removeAttribute('aria-invalid');
+      if(k==='second'&&!two) continue;
+      try{
+        data[k]=CardModel.checkText($(k).value,limits[k],k==='footer');
+        if ((k==='first'||k==='second') && active.some(s=>s.image) && /example\.org/i.test(data[k]))
+          throw Error('Replace the example destination with your own label.');
+      }catch(e){errors.push([k,e.message]);data[k]='';}
+    }
+    if(two && data.first && data.second && data.first.toLowerCase()===data.second.toLowerCase()) {
+      errors.push(['second','Give the two codes distinct labels.']);
+    }
+    if (sample) data.footer='Sample only · example.org';
+    data.codes=active.map((s,i)=>sample?$('sample'+(i+1)):s.image);
+    data.labels=two?[data.first,data.second]:[data.first];
+    canvas.classList.toggle('wide',two);
+    const long=printCard(canvas,data);
+    for(const id of long) errors.push([id,'Shorten the highlighted text so it fits.']);
+    for(const [k] of errors) $(k).setAttribute('aria-invalid','true');
+    $('size').textContent=two?'7 × 5 in · Landscape':'5 × 7 in · Portrait';
+    $('caption1').textContent=two?'Left QR image':'QR image';
+    $('label1').textContent=two?'Left destination or recipient':'Destination or recipient';
+    for(const id of ['slot2','licenceNote','paidLine','termsBottom']) $(id).hidden=!two;
+    for(const [i,s] of uploads.entries()){
+      const el=$('fileMessage'+(i+1));
+      el.textContent=s.pending?'Checking PNG…':s.issue;
+      el.classList.toggle('error',s.failed);
+      $('file'+(i+1)).setAttribute('aria-invalid',String(s.failed));
+    }
+    const all=active.every(s=>s.image && !s.pending && !s.failed);
+    const duplicate=two && all && active[0].stamp===active[1].stamp;
+    ready=sample || (all&&!duplicate&&!errors.length);
+    $('approvals').hidden=sample||!ready;
+    let message;
+    if (active.some(s=>s.pending)) message='Checking your image…';
+    else if (active.some(s=>s.failed)) message='Replace the marked image before saving.';
+    else if (duplicate) message='Both images look the same. Choose two different QR images.';
+    else if (sample) message='Free sample · The '+(two?'codes lead':'code leads')+' to example.org. Add your own image'+(two?'s':'')+' to replace the sample footer.';
+    else if (!all) message=two?'Choose two public QR images to finish the sign.':'Choose a public QR image to finish the sign.';
+    else if (errors.length) message=errors[0][1];
+    else message='Check the preview, then scan a test print before displaying your sign.';
+    $('status').textContent=message;
+    $('status').classList.toggle('error',!!duplicate||active.some(s=>s.failed)||!!(all&&errors.length));
+    current=data;
+    toggle();
+  }
+  function authorised(){
+    return ready && (current.demo || ($('approved').checked && (!current.two || $('paid').checked)));
+  }
+  function toggle(){
+    for (const id of ['pdf','png']) $(id).disabled=busy || !authorised();
+  }
+  function edited(){
+    $('approved').checked=false;
+    $('result').textContent='';
+    update();
+  }
+  function fingerprint(bitmap){
+    const c=document.createElement('canvas');
+    c.width=c.height=192;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,192,192);
+    ctx.drawImage(bitmap,0,0,192,192);
+    const {data}=ctx.getImageData(0,0,192,192);
+    let light=0,dark=0;
+    for(let i=0;i<data.length;i+=4){
+      const v=.213*data[i]+.715*data[i+1]+.072*data[i+2];
+      if(v>=204) light++;
+      if(v<=80) dark++;
+    }
+    if (dark<900 || light<900) throw Error('Choose a clearly contrasting dark code on white.');
+    return CardModel.checksum(data);
+  }
+  async function read(i){
+    release(i);
+    const state=uploads[i], file=$('file'+(i+1)).files[0];
+    const id=i===0?'first':'second';
+    if($(id).value===defaults[id]) $(id).value='';
+    if(!file) {edited();return;}
+    state.pending=true;
+    edited();
+    let bitmap;
+    try {
+      if(file.size>CardModel.maxBytes) throw Error('Use a PNG up to 4 MiB.');
+      const parsed=CardModel.inspectPng(new Uint8Array(await file.arrayBuffer()));
+      if(state!==uploads[i]) return;
+      try { bitmap=await createImageBitmap(parsed.image); }
+      catch { throw Error('Cannot open this PNG. Try another export.'); }
+      if(state!==uploads[i]) return;
+      state.stamp=fingerprint(bitmap);
+      state.image=bitmap;
+      bitmap=null;
+      state.issue=parsed.width+' × '+parsed.width+' px · Check the destination by scanning.';
+    } catch(e){
+      state.failed=true;
+      state.issue=e.message;
+    } finally {
+      bitmap?.close();
+      state.pending=false;
+      if(state===uploads[i]) edited();
+    }
+  }
+  function reset(){
+    for(let i=0;i<2;i++){ release(i); $('file'+(i+1)).value=''; }
+    for(const k of fields) $(k).value=defaults[k];
+    for(const group of ['layout','palette']) document.querySelector('input[name="'+group+'"]').checked=true;
+    $('paid').checked=false;$('paper').selectedIndex=0;
+    edited();
+  }
+  async function download(type){
+    if (busy || !authorised()) return;
+    busy=true;
+    toggle();
+    const output=$('result');
+    output.classList.remove('error');
+    output.textContent='Preparing '+type.toUpperCase()+'…';
+    const version=current;
+    const format=$('paper').value;
+    try {
+      let blob;
+      if (type==='png'){
+        const png=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+        blob=CardModel.atPrintSize(new Uint8Array(await png.arrayBuffer()));
+      } else {
+        blob=await CardModel.pdf(canvas,format);
+      }
+      if (current!==version || !authorised() || (type==='pdf' && format!==$('paper').value)) {
+        output.textContent='Settings changed. Review the new preview before saving.';
+        return;
+      }
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download='Counter-Card-'+(version.demo?'sample-':'')+(version.two?'duo':'single')+(type==='pdf'?'-'+format:'')+'.'+type;
+      document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      output.textContent=type==='pdf'?'Print at 100% on '+format+' paper. Cut at the marks.':'300 ppi PNG prepared. Keep the white space around each code.';
+    }catch{
+      output.classList.add('error');
+      output.textContent='Could not prepare the file. Try a current desktop browser or a smaller PNG.';
+    }finally{busy=false;toggle();}
+  }
+  for(const k of fields) $(k).addEventListener('input',edited);
+  for(const input of document.querySelectorAll('input[type=radio]')) input.addEventListener('change',()=>{
+    if (input.name==='layout' && current?.demo) $('title').value=input.value==='two'?'Menu & studio':defaults.title;
+    edited();
+  });
+  for(const id of ['approved','paid']) $(id).addEventListener('change',toggle);
+  for(const type of ['pdf','png']) $(type).addEventListener('click',()=>download(type));
+  for(const i of [0,1]) $('file'+(i+1)).addEventListener('change',()=>read(i));
+  $('reset').addEventListener('click',reset);
+  for(const id of ['help','tips']) $(id).addEventListener('click',()=>$('instructions').showModal());
+  for(const id of ['termsTop','termsBottom','termsFooter']) $(id).addEventListener('click',()=>$('terms').showModal());
+  for(const btn of document.querySelectorAll('.close')) btn.addEventListener('click',()=>btn.closest('dialog').close());
+  for(const name of ['paid','approved']) $(name).checked=false;
+  reset();
+  Promise.all([$('sample1').decode(),$('sample2').decode()]).then(()=>{sampleReady=true;update();})
+    .catch(()=>{$('status').textContent='The sample is unavailable. Choose a public QR image to begin.';});
+})();</script>
+</body>
+</html>
