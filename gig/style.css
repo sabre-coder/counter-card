@@ -1,0 +1,40 @@
+/* Gig Sign · print controls */
+:root{--ink:#241f28;--accent:#973716;--hint:#5f5451;--selected:#ffead2;--rule:#d3c9bf;--light:#fbf8f1}
+main{row-gap:0;grid-template-rows:min-content 1fr;grid-template-areas:"intro preview" "setup preview"}
+.intro{grid-area:intro}
+.controls{grid-area:setup;scroll-margin-top:16px}
+.proof{grid-area:preview}
+.jump{display:none}
+.brand{font-style:italic;font-size:1.95rem}
+h1{font-size:clamp(2rem,3.5vw,3.3rem);letter-spacing:-.05em}
+.tagline{display:inline-block;border-block:1px solid var(--rule);padding:12px 0;font-weight:bold;font-size:.94rem;margin:0 0 20px}
+button:not(:disabled):not(.link):hover{background:#563934}
+.info,.meta{letter-spacing:.01em}
+.segments label:hover span{border-color:#7f5140}
+.colors i{background:linear-gradient(135deg,#ed6739 48%,#442426 49%)}
+.colors label:nth-child(2) i{background:linear-gradient(135deg,#78b4f1 48%,#1b3776 49%)}
+.colors label:last-child i{background:#151515}
+.upload{margin-top:17px}
+.upload .slot+.slot{border-top:1px dashed var(--rule);padding-top:14px}
+.slot .grid{grid-template-columns:minmax(0,.94fr) minmax(0,1.1fr);margin:12px 0 0}
+.slot .grid label:last-child{margin-top:0}
+input::file-selector-button{background:#ece7df}
+.footlinks a{display:inline}
+.proof{scroll-margin-top:10px}
+.sheet{border-color:#ded4ca}
+.sides{display:flex;background:#f3ede5;gap:6px;padding:7px 14px;border-top:1px solid #dfd2c3}
+.sides button{color:var(--ink);background:transparent;border:0;min-height:38px;font-size:14px;font-weight:650;padding:8px 14px}
+.sides [aria-pressed=true]{color:white;background:var(--ink)}
+.artboard{background-color:#ebe4d9;background-image:radial-gradient(#cdbfab 1px,transparent 1px);padding:clamp(14px,2.4vw,40px)}
+canvas{width:100%;aspect-ratio:7/4}
+#sheet{width:min(100%,41vh,345px);aspect-ratio:7/10}
+#status{font-size:.95rem;font-weight:500;line-height:1.5}
+.directions{max-height:164px;width:100%;margin-bottom:12px}
+.buttons{grid-template-columns:1fr 1.53fr 1.53fr}
+#price{line-height:1.6}
+:focus-visible{outline-offset:2px}
+@media(max-width:1000px){.slot .grid{grid-template-columns:1fr}.save{font-size:.86rem}}
+@media(max-width:760px){.brand{font-size:1.56rem}.meta h2{font-size:1.14rem}.intro{order:-2}.lead{margin:9px 0 18px}.tagline{margin-bottom:16px}.proof{order:-1;margin-bottom:17px}.jump{display:inline-block;margin-bottom:9px;font-size:.9rem}.footlinks a{display:inline}.footlinks{margin-top:15px}.grid{grid-template-columns:1fr 1fr}.artboard{padding:12px}}
+@media(max-width:460px){.buttons{grid-template-columns:1fr 1fr}.format{grid-column:span 2;display:flex;align-items:center;gap:12px}.format select{margin:0}.save{font-size:.875rem}.sides{padding-inline:9px}.sides button{padding-inline:10px}}
+@media(max-width:340px){.sides{gap:3px;padding-inline:5px}.sides button{padding-inline:7px}.save{font-size:13px}}
+@media print{body:before{content:"Save the PDF and print it at actual size for the fold marks."}}

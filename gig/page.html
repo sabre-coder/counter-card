@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-@@HASH@@'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Make a printable QR tip jar or music sign for your next gig. Add a public QR image and a band name, then save a one-sheet A4 or US Letter table tent.">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Gig Sign · Printable QR table tents for musicians</title>
+<!--WEB--><link rel="canonical" href="https://sabre-coder.github.io/gig-sign/">
+<link rel="license" href="TERMS.md"><!--/WEB-->
+<style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 44 44" fill="none">
+    <circle cx="22" cy="22" r="21" fill="#272027"/><circle cx="22" cy="22" r="9" fill="#f45c38"/>
+    <circle cx="22" cy="22" r="2" fill="white"/><path d="M8 21Q9 11 19 8M25 36Q34 34 36 24" stroke="#fff1d5" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>Gig Sign</div>
+  <div class="info"><span>Counter Card · No uploads</span><button type="button" class="link" id="help">How to fold</button></div>
+</header>
+<main>
+<div class="intro">
+<h1 id="intro">A sign for the gig.</h1>
+<p class="lead">Add your QR image and print a table tent for tips, tracks or your next show. One sheet, three folds and a strip of tape.</p>
+<!--WEB--><p class="tagline">Free · The same design on both sides</p><!--/WEB-->
+</div>
+<section class="controls" id="controls" aria-labelledby="intro">
+<!--DUO--><fieldset><legend>Destinations</legend>
+<div class="segments layout">
+<label><input type="radio" name="layout" value="same" checked><span>Repeat one<small>Free · both sides</small></span></label>
+<label><input type="radio" name="layout" value="two"><span>Tip &amp; listen<small>Paid · one per side</small></span></label>
+</div></fieldset>
+<p class="price" id="price" hidden>Preview both sides for free. Save two destinations with a Counter Card licence. <button type="button" class="link" id="offer">4,800 sats or 0.0016 ETH</button> once plus fees. Already licensed? You're covered.</p><!--/DUO-->
+<fieldset><legend>Ink</legend>
+<div class="segments colors">
+<label><input type="radio" name="scheme" value="peach" checked><span><i></i>Peach</span></label>
+<label><input type="radio" name="scheme" value="tide"><span><i></i>Tide</span></label>
+<label><input type="radio" name="scheme" value="ink"><span><i></i>Black</span></label>
+</div></fieldset>
+<label>Artist or band name<input id="name" type="text" maxlength="32" autocomplete="off" placeholder="Your stage name"></label>
+<section class="upload" aria-labelledby="images">
+<h2 id="images">Your QR image<!--DUO--><span id="plural" hidden>s</span><!--/DUO--></h2>
+<p class="hint">Use a public, reusable QR code from your provider. Square PNG, 128–4,096 pixels, up to 4 MiB. Keep the white margin. No login codes or temporary invoices.</p>
+@@FIELDS@@
+</section>
+<div class="footlinks"><button type="button" id="reset" class="link">Reset sample</button><a href="#preview">See preview ↑</a></div>
+</section>
+<section class="proof" id="preview" aria-labelledby="preview-title">
+<div class="sheet">
+<div class="meta"><h2 id="preview-title">Print preview</h2><span>7 × 4 in per side</span></div>
+<div class="sides" id="sides">
+<button type="button" data-view="front" aria-pressed="true">Front</button>
+<!--DUO--><button type="button" data-view="back" aria-pressed="false" hidden>Back</button><!--/DUO-->
+<button type="button" data-view="sheet" aria-pressed="false">Fold lines</button>
+</div>
+<div class="artboard">
+<canvas role="img" aria-label="Front preview" id="front" width="2100" height="1200"></canvas>
+<!--DUO--><canvas role="img" aria-label="Back preview" id="back" width="2100" height="1200" hidden></canvas><!--/DUO-->
+<canvas role="img" aria-label="Sheet showing two panels meeting at the top fold with a tab under each face" id="sheet" width="2100" height="3000" hidden></canvas>
+</div>
+<div class="output">
+<a href="#controls" class="jump">Edit your sign ↓</a>
+<p id="status" role="status">Preparing the sample…</p>
+<div id="approvals" hidden>
+<label class="check"><input type="checkbox" id="checked">I scanned the preview and checked each destination against its label.</label>
+<!--DUO--><label class="check" id="paidLine" hidden><input type="checkbox" id="paid">I have a two-code Counter Card licence for this creator or business.</label>
+<button id="termsBottom" type="button" class="link" hidden>Review licence and payment</button><!--/DUO-->
+</div>
+<div class="buttons">
+<label class="format">Paper<select id="paper"><option>A4</option><option>Letter</option></select></label>
+<button class="save" type="button" id="pdf" disabled>Save sheet PDF</button>
+<button class="save alt" type="button" id="png" disabled>Save sheet PNG</button>
+</div>
+<p role="status" id="result"></p>
+<p class="small">Both files include fold lines. Print the PDF on one side at actual size. <button class="link" type="button" id="guide">See the folds</button></p>
+</div></div>
+</section>
+</main>
+<footer><span>Gig Sign 1.0 · Counter Card</span><!--DUO--><button id="termsLink" type="button" class="link">Licence and payment</button><!--/DUO-->
+<!--WEB--><div><a href="https://github.com/sabre-coder/counter-card#music-table-tents">Source project</a> · <a href="TERMS.md">Terms</a> · <a href="/">All tools</a></div><!--/WEB--></footer>
+<dialog id="instructions" aria-labelledby="how">
+<button class="close" type="button">Close</button><h2 id="how">Fold your sign</h2>
+<svg class="directions" viewBox="0 0 500 166" role="img" aria-label="A trimmed sheet with three fold lines, followed by a folded triangle with its tabs taped at the base.">
+<path d="M54 8h105v150H54z" fill="#fff1d5" stroke="#29202b" stroke-width="2"/>
+<path d="M54 23h105M54 83h105M54 143h105" stroke="#29202b" stroke-width="1.5" stroke-dasharray="5 3"/>
+<g fill="#29202b" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" font-weight="bold"><text x="106" y="117">FRONT</text><text x="106" y="48" transform="rotate(180 106 53)">BACK</text></g>
+<path d="M191 85h52m-13-13 13 13-13 13" stroke="#29202b" stroke-width="3" fill="none"/>
+<path d="M275 124 306 22 431 37 402 141Z" stroke="#29202b" stroke-width="2" fill="#fff1d5"/><path d="M402 141l29-104 29 84z" stroke="#29202b" stroke-width="2" fill="none"/>
+<path d="M424 133l12-4" stroke="#cf4318" stroke-width="8"/>
+<circle cx="320" cy="79" r="18" fill="#29202b"/><circle cx="320" cy="79" r="7" fill="#ff6b36"/>
+<path d="M363 63l39 5-9 37-40-4z" fill="white" stroke="#29202b" stroke-width="2"/>
+</svg>
+<ol>
+<li>Try the sample. Print the PDF on one side of A4 or US Letter at 100%. Use paper stiff enough to stand. The PNG is a 7 × 10 inch sheet at 300 ppi without crop marks.</li>
+<li>Cut out the whole rectangle at the four corner marks. Leave the tabs attached. Fold the two big panels back to back along the middle dashed line with the art outside. The upside-down side will stand upright.</li>
+<li>Open the folded panels into a tent. Fold both short tabs inward along the other dashed lines. Rest their edges together and tape the seam to make a flat base.</li>
+<li>Use a high-contrast public QR image designed for repeat display. Keep private keys, login links, one-time invoices and recovery words out. A public wallet address can expose payment history.</li>
+<li>Scan the preview before saving. Check the exact destination against a trusted source, including any amount or recipient. Cancel any action. This editor lays out images and cannot verify them.</li>
+<li>Scan both printed sides from the expected distance before display. Check for stickers or tampering during the event. Discard the sign if a link changes.</li>
+</ol>
+<p>Changes stay in this tab. Reset to clear your work. Printed and saved copies contain the codes you used. Paper choice affects only the PDF.</p>
+</dialog>
+<!--DUO-->@@TERMS@@<!--/DUO-->
+<img hidden id="demo1" src="data:image/png;base64,@@TIP@@" alt="">
+<!--DUO--><img hidden id="demo2" src="data:image/png;base64,@@MUSIC@@" alt=""><!--/DUO-->
+<noscript>Enable JavaScript to run the local print editor.</noscript>
+<script>@@SCRIPT@@</script>
+</body></html>

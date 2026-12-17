@@ -1,5 +1,7 @@
 # Counter Card
 
+**[Make a musician’s QR table tent](#music-table-tents)** or print a flat counter sign.
+
 Make a 5 × 7 inch QR sign from an image you already have. Create a menu for a market stall, a label for an artist’s table or directions to a café’s review page. The entire editor is one offline file. There are no accounts, redirects or upload steps.
 
 [**Download Counter-Card.html**](https://github.com/sabre-coder/counter-card/releases/download/v1.0.0/Counter-Card.html) · [See a two-code PDF](sample.pdf) · [Release and checksums](https://github.com/sabre-coder/counter-card/releases/tag/v1.0.0)
@@ -16,13 +18,28 @@ Make a 5 × 7 inch QR sign from an image you already have. Create a menu for a m
 
 The sample footer changes when you customise the sign. Your edits last only while the tab is open. Saved files and printed copies contain the codes.
 
+## Music table tents
+
+[**Download Gig Sign**](https://github.com/sabre-coder/counter-card/releases/download/gig-v1.0.0/Gig-Sign.html) · [Print the sample PDF](gig/example.pdf) · [Release and checksums](https://github.com/sabre-coder/counter-card/releases/tag/gig-v1.0.0)
+
+One side can point to a tip jar. Turn the sign round for the new single, a gig calendar or a merchandise page. One QR code repeated on both sides is free. Two different codes share the [Counter Card licence](#licence-payment-requests). If you have that licence, there is nothing more to pay.
+
+![Gig Sign editor showing the front of a fictional band's tip sign with an example.org code](gig/preview.png)
+
+1. Open `Gig-Sign.html` offline. Try the fictional example first. For your own sign add a band name, a headline and a reusable public QR image from your provider. Include a recognisable destination. Check the preview and scan each code.
+2. Choose **Save sheet PDF**. Print one side at actual size on stiff A4 or US Letter paper. Each face is 7 × 4 inches. The 300 ppi PNG includes the whole 7 × 10 inch rectangle.
+3. Cut out the single rectangle. Keep the short tabs. Fold the printed sides outward at the centre so that the upside-down panel comes upright on the back.
+4. Fold each tab in at its dashed line to make a flat base. Tape the two edges together. Check both sides again from your audience’s distance.
+
+The [guide and checks](gig/README.md) cover print limits, verification and rebuilding. The app lays out images locally. It has no wallet connection or link-shortening service.
+
 ## Free and paid use
 
 | What you need | Terms for version 1.0 |
 | --- | --- |
 | One destination, such as a menu or catalogue | Free for your own personal or business signs |
 | A preview of two destinations or the unchanged sample | Free |
-| Two destinations together, such as a menu and a review page | One licence per creator or business. Unlimited signs for your own use |
+| Two destinations on one sign, including the flip side of Gig Sign | One licence per creator or business. Unlimited signs for your own use |
 
 ### Licence payment requests
 

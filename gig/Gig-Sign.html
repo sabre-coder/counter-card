@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'sha256-U7PeCdcOtAtMMHH7rUhEJLTe0r25N4bt/f6fhiGV+dc='">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Make a printable QR tip jar or music sign for your next gig. Add a public QR image and a band name, then save a one-sheet A4 or US Letter table tent.">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>Gig Sign · Printable QR table tents for musicians</title>
+
+<style>*{box-sizing:border-box}
+:root{--ink:#18372c;--accent:#a23c1e;--light:#f8f7f1;--rule:#cccfc3;--focus:#1754c4;--hint:#485b51;--selected:#e7f0e6;font:16px/1.48 "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--light)}
+body{margin:0 auto;max-width:1350px;padding:0 clamp(16px,4.5vw,70px)}
+[hidden]{display:none!important}
+h1,h2,h3,p,fieldset{margin:0} h1,h2,.brand{font-family:Georgia,"Times New Roman",serif;font-weight:bold;letter-spacing:-.036em}
+header,footer,.info,.brand,.meta,.footlinks{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:79px;border-bottom:1px solid var(--rule);gap:8px}
+footer{font-size:.875rem;border-top:1px solid var(--rule);margin-top:42px;padding:20px 0 32px;flex-wrap:wrap}
+.brand{font-size:1.65rem;gap:10px;line-height:1} .info,.meta{font-size:.875rem;color:var(--hint)}.info{gap:24px}
+button,select,input{font:inherit;color:inherit;min-width:0}button,select,input[type=radio],input[type=file],input[type=checkbox]{cursor:pointer}
+button:disabled{cursor:default;color:#4d5e53;background:#d7dcd4;border-color:#d7dcd4}
+button{font-weight:650;border:1px solid var(--ink);background:var(--ink);color:white;border-radius:8px;padding:.65em 1em}
+button:not(:disabled):not(.link):hover{background:#2d5542;color:white}
+:focus-visible,.segments input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+.link,a{display:inline;background:none;color:var(--accent);font-weight:600;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;border-radius:0}
+.link:hover,a:hover{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.1fr);align-items:start;gap:clamp(25px,5.5vw,80px);padding-top:32px}
+section,div,label,fieldset{min-width:0}
+.controls{padding-top:4px}
+h1{font-size:clamp(2rem,3.2vw,2.85rem);line-height:1.1}
+.lead{margin:10px 0 22px;color:var(--hint);max-width:43ch}
+h2{font-size:1.45rem;line-height:1.17}
+h3{font-size:1rem}
+fieldset{padding:0;border:none;margin-bottom:19px}
+legend,label{font-size:.91rem;display:block;font-weight:600;padding:0}
+legend{margin-bottom:6px}
+.segments{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.segments label{position:relative;display:flex}
+.segments input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%}
+.segments span{display:block;padding:9px 14px;cursor:pointer;font-size:1rem;font-weight:650;line-height:1.3;border:1px solid #a4a99e;border-radius:10px;background:white;width:100%}
+.segments small{display:block;font-size:.83rem;color:var(--hint);font-weight:400;margin-top:3px}
+.segments input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--selected)}
+.segments label:hover span{border-color:var(--ink)}
+.colors{grid-template-columns:repeat(3,minmax(0,1fr))}
+.colors span{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 4px;font-size:.925rem}
+.colors i{display:inline-block;width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#e26c32 48%,#225240 49%)}
+.colors label:nth-child(2) i{background:linear-gradient(135deg,#d24b62 48%,#611b38 49%)}
+.colors label:last-child i{background:#191919}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
+input[type=text],input[type=file],select{display:block;border:1px solid #939d91;border-radius:7px;background:white;width:100%;margin:5px 0 0;padding:10px 12px;font-size:1rem;font-weight:400;line-height:1.35;min-height:44px}
+input[type=file]{padding:5px 8px 5px 5px;font-size:.875rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+input::file-selector-button{padding:8px 12px;margin-right:10px;font-weight:600;border:0;border-radius:4px;color:var(--ink);background:#e4ebe0;cursor:pointer}
+.upload{margin:22px 0 15px;padding-top:19px;border-top:1px solid var(--rule)}
+.hint,.small,.fileMessage,.price,#status,#result,.check,#termsBottom,.footlinks{font-size:.89rem}
+.hint,.small,.fileMessage,.optional{font-weight:400;color:var(--hint)}
+.hint{margin:7px 0 12px}
+.optional{font-size:.83rem;margin-left:3px}
+.fileMessage:not(:empty){margin-top:5px}
+.slot label:last-child,.small{margin-top:11px}
+.slot+.slot{margin-top:16px}
+.price{background:#f9ead7;border-radius:8px;margin:-4px 0 18px;padding:12px 16px}
+.footlinks{margin-top:14px}.footlinks a{display:none}
+.proof{position:sticky;top:16px;scroll-margin:10px}
+.sheet{background:white;border:1px solid #dce1d7;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px #36493909}
+.meta{padding:15px 22px;flex-wrap:wrap;gap:6px}
+.meta h2{color:var(--ink);font-size:1.25rem}
+.artboard{display:flex;align-items:center;justify-content:center;background-color:#e2e7dc;background-image:radial-gradient(#bcc6b7 1px,transparent 1px);background-size:14px 14px;padding:clamp(14px,2vw,31px)}
+canvas{display:block;box-shadow:0 9px 22px #142d2426,0 1px 3px #142d2419;width:min(100%,410px,40vh);height:auto;aspect-ratio:5/7}
+canvas.wide{width:100%;max-width:680px;aspect-ratio:7/5}
+.output{padding:17px 22px 20px}
+#status{margin-bottom:12px}
+.check{font-weight:400;line-height:1.4;display:flex;align-items:start;gap:9px;margin:10px 0}
+input[type=checkbox]{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:var(--ink)}
+#approvals{margin-bottom:13px}
+.buttons{display:grid;align-items:end;gap:10px;grid-template-columns:1fr 1.25fr 1.25fr}
+.format{font-size:.83rem}
+select{padding:9px 5px 9px 9px}
+.save{font-size:.925rem;padding:10px 5px;min-height:44px}
+.alt:not(:disabled){background:white;color:var(--ink)}
+#result:not(:empty){margin-top:8px}
+.error{color:#a62813;font-weight:600}
+input[aria-invalid=true]{border-color:#a62813;box-shadow:0 0 0 1px #a62813}
+dialog{width:min(620px,95vw);max-height:88vh;color:var(--ink);background:white;border:0;border-radius:15px;padding:clamp(18px,4vw,34px);overflow:auto}
+dialog::backdrop{background:#0b251dc2}
+dialog h2{font-size:1.75rem;line-height:1.22;padding:5px 0 12px}
+dialog p,li{margin:0 0 .83em;font-size:.95rem}
+ol{padding-left:22px}
+.close{float:right;margin:0 0 9px 10px;font-size:.875rem}
+.close.back{float:none;margin:0}
+.pay{display:grid;grid-template-columns:144px 1fr;align-items:center;margin-bottom:12px;padding:10px 0;gap:16px;border-block-start:1px solid var(--rule)}
+.pay p{margin:0 0 6px}
+.pay img{display:block;width:144px;height:auto;image-rendering:pixelated}
+code{overflow-wrap:anywhere;font-size:.91rem;line-height:1.55;user-select:all}
+@media(max-width:940px){
+ body{padding:0 22px}
+ main{gap:22px}
+ .grid{grid-template-columns:1fr}
+ .buttons{gap:7px}
+ .output,.meta{padding:14px 16px}
+}
+@media(max-width:760px){
+ body{max-width:595px;padding:0 16px}
+ header{min-height:66px}
+ .info span{display:none}
+ .brand{font-size:1.36rem;gap:7px}.brand svg{width:30px}
+ main{padding-top:18px;display:flex;flex-direction:column;gap:23px}
+ .controls,.proof{width:100%}
+ .proof{position:static;order:-1}
+ .footlinks a{display:inline}
+ canvas{width:min(75%,265px)}
+ .meta,.output{padding:13px}
+ .colors{gap:6px}
+ .colors span{gap:5px;font-size:.88rem}
+ .segments span{padding-inline:6px}
+ .layout span{text-align:center}
+ .save{font-size:.88rem}
+ .pay{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:370px){
+ .format{display:flex;align-items:center;gap:9px;grid-column:span 2}
+ .format select{margin:0}
+ .buttons{grid-template-columns:1fr 1fr}
+ .colors i{display:none}
+ .layout small{font-size:.75rem}
+ .brand{font-size:1.18rem}
+}
+@media print{body>*{display:none!important}body:before{content:"Use Save PDF to export the card with crop marks. Print the saved PDF at actual size."}}
+/* Gig Sign · print controls */
+:root{--ink:#241f28;--accent:#973716;--hint:#5f5451;--selected:#ffead2;--rule:#d3c9bf;--light:#fbf8f1}
+main{row-gap:0;grid-template-rows:min-content 1fr;grid-template-areas:"intro preview" "setup preview"}
+.intro{grid-area:intro}
+.controls{grid-area:setup;scroll-margin-top:16px}
+.proof{grid-area:preview}
+.jump{display:none}
+.brand{font-style:italic;font-size:1.95rem}
+h1{font-size:clamp(2rem,3.5vw,3.3rem);letter-spacing:-.05em}
+.tagline{display:inline-block;border-block:1px solid var(--rule);padding:12px 0;font-weight:bold;font-size:.94rem;margin:0 0 20px}
+button:not(:disabled):not(.link):hover{background:#563934}
+.info,.meta{letter-spacing:.01em}
+.segments label:hover span{border-color:#7f5140}
+.colors i{background:linear-gradient(135deg,#ed6739 48%,#442426 49%)}
+.colors label:nth-child(2) i{background:linear-gradient(135deg,#78b4f1 48%,#1b3776 49%)}
+.colors label:last-child i{background:#151515}
+.upload{margin-top:17px}
+.upload .slot+.slot{border-top:1px dashed var(--rule);padding-top:14px}
+.slot .grid{grid-template-columns:minmax(0,.94fr) minmax(0,1.1fr);margin:12px 0 0}
+.slot .grid label:last-child{margin-top:0}
+input::file-selector-button{background:#ece7df}
+.footlinks a{display:inline}
+.proof{scroll-margin-top:10px}
+.sheet{border-color:#ded4ca}
+.sides{display:flex;background:#f3ede5;gap:6px;padding:7px 14px;border-top:1px solid #dfd2c3}
+.sides button{color:var(--ink);background:transparent;border:0;min-height:38px;font-size:14px;font-weight:650;padding:8px 14px}
+.sides [aria-pressed=true]{color:white;background:var(--ink)}
+.artboard{background-color:#ebe4d9;background-image:radial-gradient(#cdbfab 1px,transparent 1px);padding:clamp(14px,2.4vw,40px)}
+canvas{width:100%;aspect-ratio:7/4}
+#sheet{width:min(100%,41vh,345px);aspect-ratio:7/10}
+#status{font-size:.95rem;font-weight:500;line-height:1.5}
+.directions{max-height:164px;width:100%;margin-bottom:12px}
+.buttons{grid-template-columns:1fr 1.53fr 1.53fr}
+#price{line-height:1.6}
+:focus-visible{outline-offset:2px}
+@media(max-width:1000px){.slot .grid{grid-template-columns:1fr}.save{font-size:.86rem}}
+@media(max-width:760px){.brand{font-size:1.56rem}.meta h2{font-size:1.14rem}.intro{order:-2}.lead{margin:9px 0 18px}.tagline{margin-bottom:16px}.proof{order:-1;margin-bottom:17px}.jump{display:inline-block;margin-bottom:9px;font-size:.9rem}.footlinks a{display:inline}.footlinks{margin-top:15px}.grid{grid-template-columns:1fr 1fr}.artboard{padding:12px}}
+@media(max-width:460px){.buttons{grid-template-columns:1fr 1fr}.format{grid-column:span 2;display:flex;align-items:center;gap:12px}.format select{margin:0}.save{font-size:.875rem}.sides{padding-inline:9px}.sides button{padding-inline:10px}}
+@media(max-width:340px){.sides{gap:3px;padding-inline:5px}.sides button{padding-inline:7px}.save{font-size:13px}}
+@media print{body:before{content:"Save the PDF and print it at actual size for the fold marks."}}</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 44 44" fill="none">
+    <circle cx="22" cy="22" r="21" fill="#272027"/><circle cx="22" cy="22" r="9" fill="#f45c38"/>
+    <circle cx="22" cy="22" r="2" fill="white"/><path d="M8 21Q9 11 19 8M25 36Q34 34 36 24" stroke="#fff1d5" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>Gig Sign</div>
+  <div class="info"><span>Counter Card · No uploads</span><button type="button" class="link" id="help">How to fold</button></div>
+</header>
+<main>
+<div class="intro">
+<h1 id="intro">A sign for the gig.</h1>
+<p class="lead">Add your QR image and print a table tent for tips, tracks or your next show. One sheet, three folds and a strip of tape.</p>
+
+</div>
+<section class="controls" id="controls" aria-labelledby="intro">
+<fieldset><legend>Destinations</legend>
+<div class="segments layout">
+<label><input type="radio" name="layout" value="same" checked><span>Repeat one<small>Free · both sides</small></span></label>
+<label><input type="radio" name="layout" value="two"><span>Tip &amp; listen<small>Paid · one per side</small></span></label>
+</div></fieldset>
+<p class="price" id="price" hidden>Preview both sides for free. Save two destinations with a Counter Card licence. <button type="button" class="link" id="offer">4,800 sats or 0.0016 ETH</button> once plus fees. Already licensed? You're covered.</p>
+<fieldset><legend>Ink</legend>
+<div class="segments colors">
+<label><input type="radio" name="scheme" value="peach" checked><span><i></i>Peach</span></label>
+<label><input type="radio" name="scheme" value="tide"><span><i></i>Tide</span></label>
+<label><input type="radio" name="scheme" value="ink"><span><i></i>Black</span></label>
+</div></fieldset>
+<label>Artist or band name<input id="name" type="text" maxlength="32" autocomplete="off" placeholder="Your stage name"></label>
+<section class="upload" aria-labelledby="images">
+<h2 id="images">Your QR image<span id="plural" hidden>s</span></h2>
+<p class="hint">Use a public, reusable QR code from your provider. Square PNG, 128–4,096 pixels, up to 4 MiB. Keep the white margin. No login codes or temporary invoices.</p>
+<div class="slot" id="slot1">
+<label><span id="caption1">QR image for both sides</span><input id="image1" type="file" accept="image/png,.png" aria-describedby="notice1"></label>
+<p class="fileMessage" role="status" id="notice1"></p>
+<div class="grid">
+<label>Headline<input id="action1" type="text" maxlength="24" autocomplete="off" placeholder="Scan here"></label>
+<label>Recipient or destination<input id="label1" type="text" maxlength="40" autocomplete="off" placeholder="Public name or URL"></label>
+</div></div>
+<div class="slot" id="slot2" hidden>
+<label><span id="caption2">Back QR image</span><input id="image2" type="file" accept="image/png,.png" aria-describedby="notice2"></label>
+<p class="fileMessage" role="status" id="notice2"></p>
+<div class="grid">
+<label>Headline<input id="action2" type="text" maxlength="24" autocomplete="off" placeholder="Scan here"></label>
+<label>Recipient or destination<input id="label2" type="text" maxlength="40" autocomplete="off" placeholder="Public name or URL"></label>
+</div></div>
+</section>
+<div class="footlinks"><button type="button" id="reset" class="link">Reset sample</button><a href="#preview">See preview ↑</a></div>
+</section>
+<section class="proof" id="preview" aria-labelledby="preview-title">
+<div class="sheet">
+<div class="meta"><h2 id="preview-title">Print preview</h2><span>7 × 4 in per side</span></div>
+<div class="sides" id="sides">
+<button type="button" data-view="front" aria-pressed="true">Front</button>
+<button type="button" data-view="back" aria-pressed="false" hidden>Back</button>
+<button type="button" data-view="sheet" aria-pressed="false">Fold lines</button>
+</div>
+<div class="artboard">
+<canvas role="img" aria-label="Front preview" id="front" width="2100" height="1200"></canvas>
+<canvas role="img" aria-label="Back preview" id="back" width="2100" height="1200" hidden></canvas>
+<canvas role="img" aria-label="Sheet showing two panels meeting at the top fold with a tab under each face" id="sheet" width="2100" height="3000" hidden></canvas>
+</div>
+<div class="output">
+<a href="#controls" class="jump">Edit your sign ↓</a>
+<p id="status" role="status">Preparing the sample…</p>
+<div id="approvals" hidden>
+<label class="check"><input type="checkbox" id="checked">I scanned the preview and checked each destination against its label.</label>
+<label class="check" id="paidLine" hidden><input type="checkbox" id="paid">I have a two-code Counter Card licence for this creator or business.</label>
+<button id="termsBottom" type="button" class="link" hidden>Review licence and payment</button>
+</div>
+<div class="buttons">
+<label class="format">Paper<select id="paper"><option>A4</option><option>Letter</option></select></label>
+<button class="save" type="button" id="pdf" disabled>Save sheet PDF</button>
+<button class="save alt" type="button" id="png" disabled>Save sheet PNG</button>
+</div>
+<p role="status" id="result"></p>
+<p class="small">Both files include fold lines. Print the PDF on one side at actual size. <button class="link" type="button" id="guide">See the folds</button></p>
+</div></div>
+</section>
+</main>
+<footer><span>Gig Sign 1.0 · Counter Card</span><button id="termsLink" type="button" class="link">Licence and payment</button>
+</footer>
+<dialog id="instructions" aria-labelledby="how">
+<button class="close" type="button">Close</button><h2 id="how">Fold your sign</h2>
+<svg class="directions" viewBox="0 0 500 166" role="img" aria-label="A trimmed sheet with three fold lines, followed by a folded triangle with its tabs taped at the base.">
+<path d="M54 8h105v150H54z" fill="#fff1d5" stroke="#29202b" stroke-width="2"/>
+<path d="M54 23h105M54 83h105M54 143h105" stroke="#29202b" stroke-width="1.5" stroke-dasharray="5 3"/>
+<g fill="#29202b" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" font-weight="bold"><text x="106" y="117">FRONT</text><text x="106" y="48" transform="rotate(180 106 53)">BACK</text></g>
+<path d="M191 85h52m-13-13 13 13-13 13" stroke="#29202b" stroke-width="3" fill="none"/>
+<path d="M275 124 306 22 431 37 402 141Z" stroke="#29202b" stroke-width="2" fill="#fff1d5"/><path d="M402 141l29-104 29 84z" stroke="#29202b" stroke-width="2" fill="none"/>
+<path d="M424 133l12-4" stroke="#cf4318" stroke-width="8"/>
+<circle cx="320" cy="79" r="18" fill="#29202b"/><circle cx="320" cy="79" r="7" fill="#ff6b36"/>
+<path d="M363 63l39 5-9 37-40-4z" fill="white" stroke="#29202b" stroke-width="2"/>
+</svg>
+<ol>
+<li>Try the sample. Print the PDF on one side of A4 or US Letter at 100%. Use paper stiff enough to stand. The PNG is a 7 × 10 inch sheet at 300 ppi without crop marks.</li>
+<li>Cut out the whole rectangle at the four corner marks. Leave the tabs attached. Fold the two big panels back to back along the middle dashed line with the art outside. The upside-down side will stand upright.</li>
+<li>Open the folded panels into a tent. Fold both short tabs inward along the other dashed lines. Rest their edges together and tape the seam to make a flat base.</li>
+<li>Use a high-contrast public QR image designed for repeat display. Keep private keys, login links, one-time invoices and recovery words out. A public wallet address can expose payment history.</li>
+<li>Scan the preview before saving. Check the exact destination against a trusted source, including any amount or recipient. Cancel any action. This editor lays out images and cannot verify them.</li>
+<li>Scan both printed sides from the expected distance before display. Check for stickers or tampering during the event. Discard the sign if a link changes.</li>
+</ol>
+<p>Changes stay in this tab. Reset to clear your work. Printed and saved copies contain the codes you used. Paper choice affects only the PDF.</p>
+</dialog>
+<dialog id="terms" aria-labelledby="license">
+<button type="button" class="close">Close</button><h2 id="license">Two-code licence</h2>
+<p>One-code signs and unchanged examples are free. To use the two-code design with your own content, pay once per creator or business for Counter Card 1.0 and Gig Sign 1.0 together. This covers unlimited finished signs for your own use. Resale of the editor or templates is excluded. Applicable consumer rights remain unchanged.</p>
+<p class="price">These are payment requests for the editor. They never appear on your sign. This is the same licence as Counter Card 1.0. No code is sent to us and no payment is made here. There is no activation server or automatic verification.</p>
+<p>Choose <strong>one</strong> network. Check the full address, amount and fee independently before sending. Network fees are extra and transfers may be irreversible. Compare with the published release before paying.</p>
+<div class="pay"><img src="data:image/png;base64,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" width="144" height="144" alt="Bitcoin licence request with the amount and address shown beside it"><div><h3>Bitcoin mainnet</h3><p>4,800 sats · 0.000048 BTC</p><code>bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx</code></div></div>
+<div class="pay"><img src="data:image/png;base64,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" width="144" height="144" alt="Native ETH licence request with the amount and address shown beside it"><div><h3>Ethereum mainnet</h3><p>0.0016 native ETH · chain 1</p><code>0xb67072a78A7a59B9cD2d50605595d1Da4332b65F</code></div></div>
+<p>Keep the confirmed transaction as your record. Then select the licence box. If you have already paid, use that box without paying again.</p>
+<button type="button" class="close back">Back to editor</button>
+</dialog>
+<img hidden id="demo1" src="data:image/png;base64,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" alt="">
+<img hidden id="demo2" src="data:image/png;base64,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" alt="">
+<noscript>Enable JavaScript to run the local print editor.</noscript>
+<script>// Counter Card · validation and document helpers · MIT
+'use strict';
+const CardModel = (() => {
+  const maxBytes = 4 * 1024 * 1024;
+  const pxInch = 300;
+  const defaultText = Object.freeze({
+    name: 'Clementine', title: 'Scan the menu', footer: 'Thanks for stopping by',
+    first: 'Menu · example.org', second: 'Studio · example.org'
+  });
+  function checkText(input, limit, optional = false) {
+    const value = input.trim().normalize('NFC');
+    if (!value && !optional) throw Error('Add a short label.');
+    if (/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u.test(value))
+      throw Error('Use a single line without direction controls.');
+    if (Array.from(value).length > limit) throw Error('Keep this to ' + limit + ' characters.');
+    return value;
+  }
+  function u32(n) {
+    const out = new Uint8Array(4);
+    new DataView(out.buffer).setUint32(0, n);
+    return out;
+  }
+  function checksum(bytes) {
+    let c = 0xffffffff;
+    for (const b of bytes) {
+      c ^= b;
+      for (let bit=0; bit<8; bit++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+    }
+    return (c ^ 0xffffffff) >>> 0;
+  }
+  function inspectPng(bytes) {
+    if (bytes.length > maxBytes) throw Error('Use a PNG up to 4 MiB.');
+    const malformed = () => { throw Error('Choose a complete, static PNG exported from your provider.'); };
+    if (bytes.length < 57 || ![137,80,78,71,13,10,26,10].every((b,i) => bytes[i] === b)) malformed();
+    const buf = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let width = 0, data = false, count = 0;
+    const safeChunks = [bytes.slice(0,8)];
+    for (let i=8; i<bytes.length; ) {
+      if (++count > 4096 || bytes.length - i < 12) malformed();
+      const len = buf.getUint32(i);
+      const end = i+len+12;
+      if (end>bytes.length) malformed();
+      const type = String.fromCharCode(...bytes.subarray(i+4,i+8));
+      if (checksum(bytes.subarray(i+4, end-4)) !== buf.getUint32(end-4)) malformed();
+      if (i === 8 && type !== 'IHDR') malformed();
+      if (!/^[a-zA-Z]{4}$/.test(type)) malformed();
+      if (type==='IHDR') {
+        if (i!==8 || len!==13) malformed();
+        width = buf.getUint32(i+8);
+        if (width!==buf.getUint32(i+12) || width<128 || width>4096)
+          throw Error('Choose a square PNG from 128 to 4,096 pixels per side.');
+      }
+      if (['acTL','fcTL','fdAT'].includes(type)) throw Error('Use one static image, without animation.');
+      if (type==='IDAT') data = data || len>0;
+      if (['IHDR','PLTE','tRNS','IDAT','IEND'].includes(type)) safeChunks.push(bytes.slice(i,end));
+      else if (type[0] === type[0].toUpperCase()) malformed();
+      if (type==='IEND') {
+        if (len!==0 || !data || end!==bytes.length) malformed();
+        // Remove metadata before the browser decodes the pixels.
+        return { width, image: new Blob(safeChunks,{type:'image/png'}) };
+      }
+      i = end;
+    }
+    malformed();
+  }
+  // Add the intended physical size to a canvas export and retain its lossless pixels.
+  function atPrintSize(bytes) {
+    const ppm = Math.round(pxInch / 0.0254);
+    const fields = new Uint8Array([112,72,89,115, ...u32(ppm), ...u32(ppm), 1]);
+    const parts = [bytes.subarray(0,33),u32(9),fields,u32(checksum(fields))];
+    const buf = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    for (let i=33; i<bytes.length;) {
+      const end = i+buf.getUint32(i)+12;
+      const type = String.fromCharCode(...bytes.subarray(i+4,i+8));
+      if (end>bytes.length) throw Error('Incomplete canvas image.');
+      if (type!=='pHYs') parts.push(bytes.subarray(i,end));
+      i=end;
+    }
+    return new Blob(parts,{type:'image/png'});
+  }
+  function sheet(format,two){
+    const paper = {A4:[595.276,841.890], Letter:[612,792]};
+    if (!Object.hasOwn(paper, format)) throw Error('Choose A4 or Letter.');
+    const [width, height] = paper[format];
+    const w = 504, h = 720; // 7 × 10 inches
+    return {width,height,w,h,x:(width-w)/2,y:(height-h)/2};
+  }
+  // A single lossless RGB image. No PDF links, forms, JavaScript or user strings.
+  async function pdf(canvas,format) {
+    const {width,height,w,h,x,y} = sheet(format,canvas.width>canvas.height);
+    const pixels = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    const rgb = new Uint8Array(pixels.length/4*3);
+    for (let i=0,j=0; i<pixels.length; i+=4) {
+      rgb[j++] = pixels[i]; rgb[j++] = pixels[i+1]; rgb[j++] = pixels[i+2];
+    }
+    let encoded = rgb, filter = '';
+    if (typeof CompressionStream==='function') {
+      const stream = new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'));
+      encoded = new Uint8Array(await new Response(stream).arrayBuffer());
+      filter = ' /Filter /FlateDecode';
+    }
+    const f = n => Number(n.toFixed(3));
+    let marks = '0.3 w 0.35 G\n';
+    for (let dx of [-1,1]) for (let dy of [-1,1]){
+      const a=dx<0?x:x+w, b=dy<0?y:y+h;
+      marks += [f(a+4*dx),f(b),'m',f(a+14*dx),f(b),'l S',
+                f(a),f(b+4*dy),'m',f(a),f(b+14*dy),'l S'].join(' ')+'\n';
+    }
+    const commands = 'q '+[w,0,0,h,f(x),f(y)].join(' ')+' cm /Art Do Q\n'+marks;
+    const parts = [], offsets = [0];
+    let size = 0;
+    const add = chunk => {
+      const bytes = typeof chunk==='string' ? new TextEncoder().encode(chunk) : chunk;
+      parts.push(bytes); size+=bytes.length;
+    };
+    function object(n,content){
+      offsets[n]=size;
+      add(n+' 0 obj\n');
+      for (const piece of content) add(piece);
+      add('\nendobj\n');
+    }
+    add('%PDF-1.4\n'); add(new Uint8Array([37,238,237,236,235,10]));
+    object(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+    object(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);
+    object(3,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+width+' '+height+'] /Resources << /XObject << /Art 4 0 R >> >> /Contents 5 0 R >>']);
+    object(4,['<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+
+      ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Interpolate false'+filter+' /Length '+encoded.length+
+      ' >>\nstream\n',encoded,'\nendstream']);
+    object(5,['<< /Length '+commands.length+' >>\nstream\n', commands, 'endstream']);
+    const start=size;
+    add('xref\n0 6\n0000000000 65535 f \n');
+    for (const off of offsets.slice(1)) add(String(off).padStart(10,'0')+' 00000 n \n');
+    add('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+    return new Blob(parts,{type:'application/pdf'});
+  }
+  return {maxBytes, defaultText, checkText, checksum, inspectPng, atPrintSize, sheet, pdf};
+})();
+if (typeof module !== 'undefined') module.exports=CardModel;
+// Counter Card · Gig Sign artwork.
+'use strict';
+const Gig = (() => {
+  const width=2100, height=1200, base=300;
+  const colours = {
+    peach:['#fff1d5','#231f26','#f25a36','#8b2c17'],
+    tide:['#deeff5','#142842','#396dda','#1c469d'],
+    ink:['#fff','#101010','#101010','#101010']
+  };
+  function layout(i) {
+    if (i===0) return {x:0,y:base+height,angle:0};
+    if (i===1) return {x:width,y:base+height,angle:Math.PI};
+    throw Error('Choose side A or B.');
+  }
+  const folds=[base,base+height,base+2*height];
+  function face(canvas,side,data) {
+    const {name,headline,label,scheme,img,sample}=data;
+    if(![0,1].includes(side)||!Object.hasOwn(colours,scheme)) throw Error('Unexpected format.');
+    const [paper,ink,pop,pen]=colours[scheme];
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+    const c=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+    const errors=[];
+    c.fillStyle=paper;
+    c.fillRect(0,0,width,height);
+    c.lineWidth=5;c.lineCap='round';c.lineJoin='round';
+    function rect(x,y,w,h,r,fill,outline=null,stroke=5){
+      c.beginPath();c.roundRect(x,y,w,h,r);
+      if (fill) { c.fillStyle=fill;c.fill(); }
+      if (outline) { c.lineWidth=stroke;c.strokeStyle=outline;c.stroke(); }
+    }
+    function circle(x,y,r,fill,border,size=3){
+      c.beginPath();c.arc(x,y,r,0,Math.PI*2);
+      if(fill){c.fillStyle=fill;c.fill();}
+      if(border){c.lineWidth=size;c.strokeStyle=border;c.stroke();}
+    }
+    function sparkle(x,y,r,paint) {
+      c.save();c.translate(x,y);c.scale(r/50,r/50);
+      c.fillStyle=paint;
+      c.fill(new Path2D('M0 -60Q6 -7 50 0Q6 7 0 60Q-6 7 -50 0Q-6 -7 0 -60Z'));
+      c.restore();
+    }
+    function text(id,s,x,y,w,style,size,min,tint,spacing=0){
+      c.save();c.textAlign='center';c.textBaseline='alphabetic';
+      c.letterSpacing=spacing+'px';
+      const test=n=>{
+        c.font=style.replace('%',n+'px');
+        const m=c.measureText(s);
+        return {w:Math.max(m.width,2*m.actualBoundingBoxLeft,2*m.actualBoundingBoxRight),h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent,dy:(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)*0.5};
+      };
+      const maxH={name:115,headline:234,label:105,sample:35,missing:105}[id];
+      let m=test(size);
+      while(size>min && (m.w>w||m.h>maxH))m=test(--size);
+      if(m.w>w||m.h>maxH)errors.push(id);
+      c.beginPath();c.rect(x-w/2-2,y-maxH/2-3,w+4,maxH+6);c.clip();
+      c.fillStyle=tint;c.fillText(s,x,y+m.dy,w);
+      c.restore();
+    }
+    const sans='bold % "Helvetica Neue", Arial, sans-serif';
+    const heavy='bold % Georgia, "Times New Roman", serif';
+    const centre=526;
+    // A custom record sleeve motif with independent grooves and audio bars.
+    rect(44,44,width-88,height-88,64,null,ink,6);
+    text('name',name||'Artist name',centre,170,800,sans,89,47,ink);
+    const bars=side===0?[31,69,149,96,214,111,165,105,62,91,48,105,38,58,20]:[40,76,45,150,114,88,193,246,140,72,102,64,45,22,19];
+    for(const dir of [-1,1]){
+      bars.forEach((h,i)=>{
+        const tx=centre+dir*(164+17*i);
+        rect(tx-5,454-h/2,10,h,5,i%6===3?ink:pop);
+      });
+    }
+    circle(centre,454,178,ink);
+    for(const r of [170,158,151,139,128,117,111,99,93,83]){
+      circle(centre,454,r,null,scheme==='ink'?paper:'#706674',r%4===0?3:2);
+    }
+    for(const angle of [.64,Math.PI+.64]) {
+      c.beginPath();c.arc(centre,454,131,angle,angle+.75);
+      c.strokeStyle=scheme==='ink'?paper:'#f5efe2';c.lineWidth=7;c.stroke();
+    }
+    circle(centre,454,73,scheme==='ink'?paper:pop);
+    circle(centre,454,11,paper,ink,6);
+    for(const dir of [-1,1]){
+      sparkle(centre+dir*250,dir===-1?285:611,40,ink);
+      sparkle(centre+dir*314,dir===-1?266:594,19,pop);
+    }
+    text('headline',headline||'Scan here',centre,799,817,heavy,222,74,ink,-2);
+    rect(centre-340,951,680,5,2,pen);
+    text('label',label||'Your destination',centre,1047,823,sans,65,36,pen);
+    // Leave a clear margin outside the complete, unmodified image.
+    rect(987,90,1020,1020,49,'#fff',ink,5);
+    if(img){
+      c.imageSmoothingEnabled=false;
+      c.drawImage(img,1107,210,780,780);
+    }else{
+      c.save();c.setLineDash([16,20]);
+      rect(1107,210,780,780,35,null,pen,5);c.restore();
+      text('missing','Add a QR image',1497,600,690,sans,64,40,pen);
+    }
+    if(sample){
+      rect(1388,1040,218,48,24,ink);
+      text('sample','SAMPLE',1497,1064,186,sans,29,23,'#fff',4);
+    }
+    const title=[sample?'Fictional sample':'Preview','Side '+(side?'B':'A'),name,headline,label,img?'':'No image'].filter(Boolean);
+    canvas.setAttribute('aria-label',title.join('. '));
+    return errors;
+  }
+  function flat(canvas,front,back) {
+    if(!back)back=front;
+    if([front,back].some(img=>img.width!==width||img.height!==height)) throw Error('Incorrect face dimensions.');
+    canvas.width=width; canvas.height=(height+base)*2;
+    const c=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+    c.fillStyle='white';c.fillRect(0,0,canvas.width,canvas.height);
+    for(const [i,source] of [front,back].entries()) {
+      const {x,y,angle}=layout(i);
+      c.save();c.translate(x,y);c.rotate(angle);c.imageSmoothingEnabled=false;
+      c.drawImage(source,0,0);
+      c.fillStyle='#383838';c.font='bold 38px Arial, sans-serif';c.textAlign='center';
+      c.fillText('FOLD UNDER   /   Tape the two short edges together',width/2,height+95);
+      c.font='35px Arial, sans-serif';
+      c.fillText('Cut at the corner marks. Fold on the three dashed lines.',width/2,height+164);
+      c.restore();
+    }
+    c.setLineDash([23,14]); c.lineWidth=3; c.strokeStyle='#464646';
+    for(const y of folds){c.beginPath();c.moveTo(0,y);c.lineTo(width,y);c.stroke();}
+  }
+  return {face,flat,layout,width,height,base,folds};
+})();
+if(typeof module!=='undefined')module.exports=Gig;
+'use strict';
+(()=>{
+  const $=id=>document.getElementById(id);
+  const buttons=Array.from(document.querySelectorAll('[data-view]'));
+  const option=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+  const duo=Boolean($('back'));
+  const ids=duo?[1,2]:[1];
+  const labels={name:'Apricot Trio',action1:'Tip jar',label1:'example.org/tip',action2:'Listen',label2:'example.org/music'};
+  const upload=()=>({img:null,stamp:null,pending:false,error:'',info:''});
+  const files={1:upload(),2:upload()};
+  let sampleReady=false, demo=false, two=false, available=false, busy=false, revision=0;
+  const textFields=Object.keys(labels).filter(k=>$(k));
+  const visibleFields=()=>textFields.filter(k=>two||!k.endsWith('2'));
+  function dispose(i) {
+    files[i].img?.close();
+    files[i]=upload();
+  }
+  function flat(){
+    Gig.flat($('sheet'),$('front'),two?$('back'):$('front'));
+  }
+  function view(id){
+    if(id==='back'&&!two) id='front';
+    if(id==='sheet')flat();
+    for(const btn of buttons){
+      const target=btn.dataset.view;
+      btn.hidden=target==='back'&&!two;
+      btn.setAttribute('aria-pressed',String(id===target));
+      $(target).hidden=id!==target;
+    }
+  }
+  function selected(){
+    return buttons.find(b=>b.getAttribute('aria-pressed')==='true').dataset.view;
+  }
+  function allowed(){
+    return available && (demo||($('checked').checked && (!two||$('paid').checked)));
+  }
+  function syncButtons(){
+    for(const id of ['pdf','png']) $(id).disabled=busy||!allowed();
+  }
+  function update(show=selected()){
+    revision++;
+    $('checked').checked=false;
+    $('result').textContent='';
+    two=duo&&option('layout')==='two';
+    if(show!=='sheet')$('sheet').width=1;
+    if(duo&&!two)$('back').width=1;
+    const active=two?ids:[1];
+    const scheme=option('scheme');
+    if(duo) {
+      for(const k of ['price','slot2','plural','paidLine','termsBottom'])$(k).hidden=!two;
+      $('caption1').textContent=two?'Front QR image':'QR image for both sides';
+      $('back').hidden=!two;
+    }
+    demo=sampleReady && active.every(i=>!files[i].img&&!files[i].pending&&!files[i].error) &&
+      visibleFields().every(k=>$(k).value===labels[k]);
+    const data={}, errors=new Map();
+    for(const k of textFields) $(k).removeAttribute('aria-invalid');
+    for(const k of visibleFields()){
+      try{
+        const max=k==='name'?32:k.startsWith('label')?40:24;
+        const val=CardModel.checkText($(k).value,max);
+        if(!/[\p{Letter}\p{Number}\p{Symbol}]/u.test(val))throw Error('Use a visible label, name or handle.');
+        if(/[\u200b\u200e\u200f\ufeff]/u.test(val))throw Error('Remove invisible direction marks.');
+        if(!demo && k.startsWith('label') && /example\.org/i.test(val))throw Error('Replace the sample label with your public destination.');
+        data[k]=val;
+      }catch(e){data[k]='';errors.set(k,e.message);}
+    }
+    if(two&&data.label1 && data.label2 && data.label1.toLowerCase()===data.label2.toLowerCase())
+      errors.set('label2','Use a different destination label for the back.');
+    const pending=active.some(i=>files[i].pending),failed=active.some(i=>files[i].error);
+    const loaded=active.every(i=>files[i].img);
+    const same=two && loaded && files[1].stamp===files[2].stamp;
+    for(const i of active){
+      const f=files[i], face=$(i===1?'front':'back');
+      const message=$('notice'+i);
+      $('image'+i).setAttribute('aria-invalid',String(!!f.error));
+      message.textContent=f.pending?'Checking image…':f.error||f.info;
+      message.classList.toggle('error',!!f.error);
+      const tooWide=Gig.face(face,i-1,{scheme,name:data.name,headline:data['action'+i],
+        label:data['label'+i],sample:demo,img:demo?$('demo'+i):f.img});
+      for(const field of tooWide) {
+        const key=field==='headline'?'action'+i:field==='label'?'label'+i:'name';
+        errors.set(key,'Shorten the highlighted text to fit the print.');
+      }
+    }
+    for(const key of errors.keys()) {
+      const el=$(key);
+      if(loaded || (el.value.trim() && el.value!==labels[key])) el.setAttribute('aria-invalid','true');
+    }
+    available=demo || (loaded&&!failed&&!pending&&!same&&errors.size===0);
+    $('approvals').hidden=demo||!available;
+    const status=$('status');
+    status.classList.toggle('error',failed||!!same||!!(loaded&&errors.size));
+    if(pending)status.textContent='Checking your image…';
+    else if(failed)status.textContent='Replace the marked PNG before saving.';
+    else if(same)status.textContent='Both images look the same. Choose two different codes or repeat one.';
+    else if(demo)status.textContent='Free sample · '+(two?'Both codes lead':'The code leads')+' to example.org. Choose your own PNG to replace the sample.';
+    else if(!loaded)status.textContent=two?'Add two public QR images, one for each side.':'Add one public QR image to show on both sides.';
+    else if(errors.size)status.textContent=errors.values().next().value;
+    else status.textContent=two?'Check both sides. Scan each code and confirm its label before saving.':'Both sides repeat this design. Scan the code and confirm its label before saving.';
+    view(show);syncButtons();
+  }
+  function fingerprint(bitmap) {
+    const c=document.createElement('canvas');
+    c.width=c.height=168;
+    const ctx=c.getContext('2d',{alpha:false});
+    ctx.fillStyle='white';ctx.fillRect(0,0,168,168);
+    ctx.drawImage(bitmap,0,0,168,168);
+    const pixels=ctx.getImageData(0,0,168,168).data;
+    let dark=0,white=0;
+    for(let p=0;p<pixels.length;p+=4){
+      const v=pixels[p]*.213+pixels[p+1]*.715+pixels[p+2]*.072;
+      if(v<80)dark++;
+      if(v>205)white++;
+    }
+    if(dark<760||white<760)throw Error('Choose a dark QR code on white with clear contrast.');
+    return CardModel.checksum(pixels);
+  }
+  async function choose(i) {
+    const file=$('image'+i).files[0];
+    dispose(i);
+    if(!file){update();return;}
+    const state=files[i], label=$('label'+i);
+    if(label.value===labels['label'+i])label.value='';
+    if($('name').value===labels.name)$('name').value='';
+    state.pending=true;
+    update(i===1?'front':'back');
+    let img;
+    try{
+      if(file.size>CardModel.maxBytes)throw Error('Choose a square PNG up to 4 MiB.');
+      const parsed=CardModel.inspectPng(new Uint8Array(await file.arrayBuffer()));
+      if(files[i]!==state)return;
+      try{img=await createImageBitmap(parsed.image);}
+      catch{throw Error('Cannot read the image. Export it as a new PNG.');}
+      if(files[i]!==state)return;
+      state.stamp=fingerprint(img);
+      state.info=parsed.width+' × '+parsed.width+' px · Scan to confirm the destination.';
+      state.img=img;img=null;
+    }catch(e){state.error=e.message;}
+    finally{
+      img?.close();
+      state.pending=false;
+      if(files[i]===state && (i===1||two))update();
+    }
+  }
+  function reset(){
+    for(const i of ids) {dispose(i);$('image'+i).value='';}
+    for(const k of textFields) $(k).value=labels[k];
+    $('paper').selectedIndex=0;
+    if(duo){$('paid').checked=false;document.querySelector('[value=same]').checked=true;}
+    document.querySelector('[value=peach]').checked=true;
+    update('front');
+  }
+  async function exportSheet(type) {
+    if(busy||!allowed())return;
+    const version=revision, paper=$('paper').value;
+    const result=$('result');
+    busy=true;syncButtons();
+    result.classList.remove('error');
+    result.textContent='Preparing the sheet…';
+    try{
+      flat();
+      const sheet=$('sheet');
+      const file=type==='pdf'?await CardModel.pdf(sheet,paper):
+        CardModel.atPrintSize(new Uint8Array(await (await new Promise(done=>sheet.toBlob(done,'image/png'))).arrayBuffer()));
+      if(version!==revision||!allowed()||(type==='pdf'&&paper!==$('paper').value)){
+        result.textContent='Settings changed. Review the preview and save again.';return;
+      }
+      const href=URL.createObjectURL(file);
+      const a=document.createElement('a');
+      a.href=href;
+      a.download='Gig-Sign-'+(demo?'sample-':'')+(two?'pair':'repeat')+(type==='pdf'?'-'+paper:'')+'.'+type;
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000);
+      result.textContent=type==='pdf'?'Print one-sided at 100% on '+paper+'. Cut at the four corner marks.':'Sheet saved · Print at 7 × 10 inches. Trim to the image edges.';
+    }catch{
+      result.classList.add('error');
+      result.textContent='Could not save the sheet. Try a current desktop browser.';
+    }finally{busy=false;syncButtons();}
+  }
+  for(const k of textFields) $(k).addEventListener('input',()=>{
+    const showBack=k.endsWith('2')||(k==='name'&&two&&selected()==='back');
+    update(showBack?'back':'front');
+  });
+  for(const i of ids)$('image'+i).addEventListener('change',()=>choose(i));
+  for(const btn of buttons)btn.addEventListener('click',()=>view(btn.dataset.view));
+  for(const el of document.querySelectorAll('input[type=radio]'))el.addEventListener('change',()=>update(el.name==='layout'?'front':selected()));
+  for(const id of ['checked','paid'])$(id)?.addEventListener('change',syncButtons);
+  for(const id of ['pdf','png'])$(id).addEventListener('click',()=>exportSheet(id));
+  for(const id of ['help','guide'])$(id).addEventListener('click',()=>$('instructions').showModal());
+  for(const id of ['offer','termsLink','termsBottom'])$(id)?.addEventListener('click',()=>$('terms').showModal());
+  for(const btn of document.querySelectorAll('dialog button.close'))btn.addEventListener('click',()=>btn.closest('dialog').close());
+  $('reset').addEventListener('click',reset);
+  $('paper').addEventListener('change',()=>{$('result').textContent='';});
+  reset();
+  Promise.all(ids.map(i=>$('demo'+i).decode())).then(()=>{sampleReady=true;update();})
+    .catch(()=>{$('status').textContent='Could not load the sample. Start with a public QR image.';});
+})();</script>
+</body></html>
