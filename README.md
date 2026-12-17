@@ -1,8 +1,15 @@
 # Counter Card
 
-**[Make a musician’s QR table tent](#music-table-tents)** or print a flat counter sign.
+**Print a free QR sign in your browser**
 
-Make a 5 × 7 inch QR sign from an image you already have. Create a menu for a market stall, a label for an artist’s table or directions to a café’s review page. The entire editor is one offline file. There are no accounts, redirects or upload steps.
+- [Make a flat 5 × 7 inch sign](https://sabre-coder.github.io/qr-sign/) for a shop counter or market stall.
+- [Make a folding table tent](https://sabre-coder.github.io/gig-sign/) with the same code on both sides. [See folding instructions](#music-table-tents).
+
+Bring a reusable square QR image or try the example. Both web editors work locally in the tab and can save a print-ready PDF. The downloads below also work offline and include a two-destination layout.
+
+## Flat counter signs
+
+Use the flat sign to share a café menu, an artist’s catalogue or a review page. The editor is one offline file. There are no accounts, redirects or upload steps.
 
 [**Download Counter-Card.html**](https://github.com/sabre-coder/counter-card/releases/download/v1.0.0/Counter-Card.html) · [See a two-code PDF](sample.pdf) · [Release and checksums](https://github.com/sabre-coder/counter-card/releases/tag/v1.0.0)
 
@@ -10,8 +17,8 @@ Make a 5 × 7 inch QR sign from an image you already have. Create a menu for a m
 
 ## Make your sign
 
-1. Save the HTML file and open it in a current desktop browser. Try the example first. It uses reserved example.org links.
-2. Select one code for a portrait sign or two for a landscape sign. Choose citrus, berry or black ink. The artwork changes around the code.
+1. Open the [free editor](https://sabre-coder.github.io/qr-sign/) or save the HTML file and open it in a current desktop browser. Try the example first. It uses reserved example.org links.
+2. The free sign is portrait. The download also offers two codes in landscape. Choose citrus, berry or black ink. The artwork changes around the code.
 3. Choose a **public, reusable QR image** from your provider. Use a square PNG, 128–4,096 pixels per side, up to 4 MiB. Use a dark code on white with a clear border. Keep the entire image intact.
 4. Replace the display name and add a recognisable destination or recipient under each code. Scan every image and verify it points to the correct place before confirming the preview.
 5. Save a lossless 300 ppi PNG or select A4 or US Letter for a PDF. Print the PDF at actual size and cut at the corner marks. Scan again on paper before display.
@@ -26,10 +33,10 @@ One side can point to a tip jar. Turn the sign round for the new single, a gig c
 
 ![Gig Sign editor showing the front of a fictional band's tip sign with an example.org code](gig/preview.png)
 
-1. Open `Gig-Sign.html` offline. Try the fictional example first. For your own sign add a band name, a headline and a reusable public QR image from your provider. Include a recognisable destination. Check the preview and scan each code.
+1. Open the [free editor](https://sabre-coder.github.io/gig-sign/) or open `Gig-Sign.html` offline. Try the fictional example first. For your own sign add a band name, a headline and a reusable public QR image from your provider. Include a recognisable destination. Check the preview and scan each code.
 2. Choose **Save sheet PDF**. Print one side at actual size on stiff A4 or US Letter paper. Each face is 7 × 4 inches. The 300 ppi PNG includes the whole 7 × 10 inch rectangle.
 3. Cut out the single rectangle. Keep the short tabs. Fold the printed sides outward at the centre so that the upside-down panel comes upright on the back.
-4. Fold each tab in at its dashed line to make a flat base. Tape the two edges together. Check both sides again from your audience’s distance.
+4. Fold each tab in at its dashed line to make a flat base. Tape the two edges together. Stand where a visitor would be and scan each face in the venue lighting. Make sure each screen shows the intended destination or recipient before you leave the sign out.
 
 The [guide and checks](gig/README.md) cover print limits, verification and rebuilding. The app lays out images locally. It has no wallet connection or link-shortening service.
 

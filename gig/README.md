@@ -1,6 +1,6 @@
 # Gig Sign · Printable QR tip jar or music sign
 
-[Try the sample PDF](example.pdf) · [Folding guide](../README.md#music-table-tents) · [Terms](../LICENSE.md)
+[Open the free editor](https://sabre-coder.github.io/gig-sign/) · [Try the sample PDF](example.pdf) · [Folding guide](../README.md#music-table-tents) · [Terms](../LICENSE.md)
 
 Create a folded table sign for a show or a merch table. One sheet makes two upright faces. The example uses reserved example.org destinations, so it can be tested without any payment service. Both editions work with your own reusable PNG export, including its white border.
 
